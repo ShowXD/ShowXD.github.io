@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import TheNavbar from '@/components/navigation/TheNavbar.vue'
 import TheFooter from '@/components/footer/TheFooter.vue'
-import HeroSection from '@/components/sections/HeroSection.vue'
+import TheNavbar from '@/components/navigation/TheNavbar.vue'
 import AboutSection from '@/components/sections/AboutSection.vue'
-import SkillsSection from '@/components/sections/SkillsSection.vue'
-import ProjectsSection from '@/components/sections/ProjectsSection.vue'
-import ExperienceSection from '@/components/sections/ExperienceSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
+import ExperienceSection from '@/components/sections/ExperienceSection.vue'
+import HeroSection from '@/components/sections/HeroSection.vue'
+import ProjectsSection from '@/components/sections/ProjectsSection.vue'
+import SkillsSection from '@/components/sections/SkillsSection.vue'
 </script>
 
 <template>

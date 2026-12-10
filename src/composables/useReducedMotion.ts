@@ -1,4 +1,4 @@
-import { ref, onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 
 export function useReducedMotion() {
   const prefersReducedMotion = ref(false)

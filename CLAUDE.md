@@ -1,4 +1,3 @@
-
 # CLAUDE.md
 
 ## 1. Project Overview

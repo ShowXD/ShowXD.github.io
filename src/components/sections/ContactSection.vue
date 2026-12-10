@@ -25,8 +25,12 @@ const { t } = useI18n()
               <span class="i-mdi-map-marker-outline text-primary" />
             </div>
             <div>
-              <p class="detail-label">{{ t('contact.location_label') }}</p>
-              <p class="detail-value">{{ t('profile.location') }}</p>
+              <p class="detail-label">
+                {{ t('contact.location_label') }}
+              </p>
+              <p class="detail-value">
+                {{ t('profile.location') }}
+              </p>
             </div>
           </div>
         </div>

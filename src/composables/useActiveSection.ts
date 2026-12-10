@@ -1,4 +1,4 @@
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 export const navSections = ['home', 'about', 'skills', 'projects', 'experience', 'contact']
 
@@ -24,7 +24,8 @@ export function useActiveSection() {
 
     navSections.forEach((id) => {
       const el = document.getElementById(id)
-      if (el) observer?.observe(el)
+      if (el)
+        observer?.observe(el)
     })
   })
 

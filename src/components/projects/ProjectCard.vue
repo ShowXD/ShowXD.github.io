@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
 import type { Project } from '@/types'
+import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
 defineProps<{ project: Project }>()
+const { t } = useI18n()
 </script>
 
 <template>
@@ -14,7 +14,7 @@ defineProps<{ project: Project }>()
         :alt="project.title"
         class="card-image"
         loading="lazy"
-      />
+      >
     </div>
 
     <div class="card-content">

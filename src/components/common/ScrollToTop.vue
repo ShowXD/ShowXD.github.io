@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
 
 const { scrollToTop } = useSmoothScroll()

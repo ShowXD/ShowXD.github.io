@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ParticleBackground from '@/components/hero/ParticleBackground.vue'
 import TypewriterText from '@/components/hero/TypewriterText.vue'
-import { socialLinks } from '@/data/social'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { socialLinks } from '@/data/social'
 
 const { t, tm } = useI18n()
 const { scrollToSection } = useSmoothScroll()

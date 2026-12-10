@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SectionWrapper from '@/components/common/SectionWrapper.vue'
-import { skills, skillCategories, exploringTopics } from '@/data/skills'
+import { exploringTopics, skillCategories, skills } from '@/data/skills'
 
 const { t } = useI18n()
 const activeCategory = ref<string>('all')
