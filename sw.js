@@ -1,1 +1,24 @@
-if(!self.define){let e,s={};const i=(i,n)=>(i=new URL(i+".js",n).href,s[i]||new Promise(s=>{if("document"in self){const e=document.createElement("script");e.src=i,e.onload=s,document.head.appendChild(e)}else e=i,importScripts(i),s()}).then(()=>{let e=s[i];if(!e)throw new Error(`Module ${i} didn’t register its module`);return e}));self.define=(n,r)=>{const l=e||("document"in self?document.currentScript.src:"")||location.href;if(s[l])return;let t={};const o=e=>i(e,l),u={module:{uri:l},exports:t,require:o};s[l]=Promise.all(n.map(e=>u[e]||o(e))).then(e=>(r(...e),t))}}define(["./workbox-8c29f6e4"],function(e){"use strict";self.skipWaiting(),e.clientsClaim(),e.precacheAndRoute([{url:"registerSW.js",revision:"1872c500de691dce40960bb85481de07"},{url:"index.html",revision:"e19af44b1c42d7809bc5b7920550f938"},{url:"404.html",revision:"38d87c505b557787e7e3f3bc38597d7d"},{url:"assets/vue-vendor-B-5SYnyC.js",revision:null},{url:"assets/three-l0sNRNKZ.js",revision:null},{url:"assets/index-DPkG4oNM.css",revision:null},{url:"assets/index-BC79Z9Ng.js",revision:null},{url:"assets/gsap-l0sNRNKZ.js",revision:null},{url:"assets/HomePage-_pp3mWmy.js",revision:null},{url:"assets/HomePage-Cl6_4CSN.css",revision:null},{url:"manifest.webmanifest",revision:"c7eeaa282f0d45a49cba0f3dcd8d5758"}],{}),e.cleanupOutdatedCaches(),e.registerRoute(new e.NavigationRoute(e.createHandlerBoundToURL("index.html")))});
+// Replaces the Workbox service worker that vite-plugin-pwa registered at /sw.js.
+// Browsers that still have it installed fetch this file on their next update
+// check; it removes the Workbox caches, unregisters itself and reloads open
+// pages so returning visitors stop receiving the old precached site.
+// Only `workbox-` caches are deleted: other GitHub Pages projects share this origin.
+// shortcut: keep until at least 2027-06 so returning visitors are cleaned up, then delete.
+
+globalThis.addEventListener('install', () => {
+  globalThis.skipWaiting()
+})
+
+globalThis.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const cacheNames = await caches.keys()
+    await Promise.all(
+      cacheNames
+        .filter(name => name.startsWith('workbox-'))
+        .map(name => caches.delete(name)),
+    )
+    await globalThis.registration.unregister()
+    const windows = await globalThis.clients.matchAll({ type: 'window' })
+    windows.forEach(client => client.navigate(client.url))
+  })())
+})
