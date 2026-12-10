@@ -40,36 +40,3 @@ export function useScrollAnimation(
     observer?.disconnect()
   })
 }
-
-export function useStaggerAnimation(
-  targets: Ref<HTMLElement[]>,
-  delay: number = 100,
-) {
-  let observer: IntersectionObserver | null = null
-
-  onMounted(() => {
-    if (!targets.value.length)
-      return
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = targets.value.indexOf(entry.target as HTMLElement)
-            setTimeout(() => {
-              entry.target.classList.add('animate-in')
-            }, index * delay)
-            observer?.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    targets.value.forEach(el => observer?.observe(el))
-  })
-
-  onUnmounted(() => {
-    observer?.disconnect()
-  })
-}

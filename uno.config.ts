@@ -61,9 +61,6 @@ const legacy = {
   },
   variables: {
     'gradient-primary': 'linear-gradient(135deg, #6C63FF 0%, #00D9FF 100%)',
-    'glow-primary': '0 0 30px rgba(108, 99, 255, 0.4)',
-    'glow-cyan': '0 0 30px rgba(0, 217, 255, 0.4)',
-    'z-cursor': '9999',
   },
 }
 
@@ -125,9 +122,7 @@ export default defineConfig({
     'heading-md': 'font-display font-600 text-2xl sm:text-3xl text-text-primary',
     'body-text': 'font-sans text-base text-text-secondary leading-relaxed',
     'gradient-primary': 'bg-gradient-to-r from-primary to-accent-cyan bg-clip-text text-transparent',
-    'gradient-pink': 'bg-gradient-to-r from-accent-pink to-primary bg-clip-text text-transparent',
     'glass-card': 'bg-bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl',
-    'glow-card': 'glass-card transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_rgba(108,99,255,0.15)]',
     'btn-primary': 'px-6 py-3 rounded-xl font-600 text-white bg-gradient-to-r from-primary to-accent-cyan hover:opacity-90 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(108,99,255,0.5)]',
     'btn-outline': 'px-6 py-3 rounded-xl font-600 text-primary border border-primary/50 hover:bg-primary/10 transition-all duration-300',
     'tech-tag': 'px-3 py-1 rounded-full text-xs font-500 bg-primary/15 text-primary border border-primary/30',

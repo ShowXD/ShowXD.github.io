@@ -10,9 +10,5 @@ export function useSmoothScroll() {
     window.scrollTo({ top, behavior: 'smooth' })
   }
 
-  function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  return { scrollToSection, scrollToTop }
+  return { scrollToSection }
 }
