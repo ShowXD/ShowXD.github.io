@@ -17,7 +17,7 @@
 | #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | `refactor/remove-pwa` | 已合併（PR #11，`385e4e9`），issue 已關閉；部署成功，gh-pages 已無 manifest 與 Workbox 檔案 |
 | #5 移除聯絡表單與裝飾性特效 | `refactor/remove-decorative-effects` | 已合併（PR #12，`7392d22`），issue 已關閉；部署成功 |
 | #6 依新版設計規範重建頁面版面 | `feature/redesign-layout` | 已合併（PR #13，`4b97511`），issue 已關閉；部署成功 |
-| #7 補齊 SEO 與語系 metadata | `feature/seo-metadata` | 已實作並驗證，未推送 |
+| #7 補齊 SEO 與語系 metadata | `feature/seo-metadata` | 已合併（PR #14，`ad2e5b2`），issue 已關閉；部署成功，正式網站的 lang、canonical、OG 圖、sitemap、favicon 已確認 |
 
 各分支在前一個合併後，再從最新的 `main` 建立。
 
@@ -142,5 +142,8 @@ Lighthouse（preview、navigation 模式）：手機與桌面皆為 Accessibilit
 
 ## 下一步
 
-1. 確認後推送 `feature/seo-metadata`，開 PR 合併 #7，並確認部署成功；部署後可用社群平台的分享預覽工具確認 OG 圖片。
-2. 7 個 issue 完成後：依「待確認資訊」清單補齊內容；評估是否把 e2e 加入 CI、專案標題是否需要中文版。
+#1–#7 全部完成並部署。
+
+1. 依「待確認資訊」清單補齊內容（姓名拼法、Email、現職、學歷細節等）。
+2. 用社群平台的分享預覽工具確認正式網站的 OG 圖片。
+3. 評估：e2e 加入 CI、專案標題中文版、`llms.txt`、刪除未使用的 `public/images/avatar.jpg`。
