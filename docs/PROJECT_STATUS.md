@@ -12,8 +12,8 @@
 | Issue | 分支 | 狀態 |
 |---|---|---|
 | #1 移除虛構內容並導入真實個人資料 | `fix/remove-fabricated-content` | 已合併（PR #8，`453eee3`），issue 已關閉 |
-| #2 建立 ShowXD 專屬設計規範與設計 token | `feature/design-system` | 已實作並驗證，未推送 |
-| #3 建立 lint 與測試的 CI 品質門檻 | 未建立 | 待辦 |
+| #2 建立 ShowXD 專屬設計規範與設計 token | `feature/design-system` | 已合併（PR #9，`5e112cb`），issue 已關閉 |
+| #3 建立 lint 與測試的 CI 品質門檻 | `feature/ci-quality-gate` | 已實作並驗證，未推送；CI 尚未在 GitHub 上實際執行 |
 | #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | 未建立 | 待辦 |
 | #5 移除聯絡表單與裝飾性特效 | 未建立 | 待辦 |
 | #6 依新版設計規範重建頁面版面 | 未建立 | 待辦 |
@@ -45,9 +45,21 @@
 dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 preview 確認字型從本機載入、沒有外部請求，舊畫面維持不變。
 未執行 `npx @google/design.md lint`：需要下載並執行外部套件，未經同意不執行。
 
+## #3 已完成內容
+
+- 新增 `eslint.config.js`（使用已安裝的 `@antfu/eslint-config`，未新增依賴）。
+- `typecheck` 改為 `vue-tsc -b`。原本的 `vue-tsc --noEmit` 只檢查 `files: []` 的根 tsconfig，實測刻意放入的型別錯誤仍以 exit 0 通過；`-b` 能正確抓到。
+- `lint` 改為只回報、不修改；新增 `lint:fix`。
+- 既有違規以自動修正處理（獨立 commit），只有格式或等價改寫；`playwright.config.ts` 改為明確 `import process`。
+- 部署 workflow 在 typecheck 前後加入 Lint 與 `npx vitest run`。
+
+驗證結果：`CI=true npm run lint`、`npm run typecheck`、vitest 11/11、build 均通過。
+注意：本機在編輯器環境執行 ESLint 時，antfu 會停用部分規則；要和 CI 一致，請加上 `CI=true`。
+
 ## 已知問題（之後的 issue 處理）
 
-- **`npm run typecheck` 實際上沒有檢查任何檔案**：根目錄 `tsconfig.json` 為 `files: []` 加 references，`vue-tsc --noEmit` 不加 `-b` 只會檢查空的根專案。CI 的 typecheck 步驟因此沒有作用。改在 #3 修正。
+- `prettier` 與 `format` script 仍存在，但沒有設定檔，預設風格（雙引號、分號）與 ESLint 的格式規則衝突，執行 `npm run format` 會改寫整個 `src/`。建議移除，由 ESLint 負責格式（需確認，屬依賴變更）。
+- 測試檔被 `tsconfig.app.json` 排除，不在 typecheck 範圍內；目前由 vitest 執行時發現錯誤。
 - `<html lang>` 初始值寫死為 `zh-TW`，預設語系卻是 `en`（#7）。
 - 線上版本有註冊 `/sw.js`，移除 PWA 時必須提供自我解除的 `sw.js`（#4）。
 - `StatCounter.vue` 已不再被引用，留待 #5 一併移除。
@@ -77,5 +89,5 @@ dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 previe
 
 ## 下一步
 
-1. 確認後推送 `feature/design-system`，開 PR 合併 #2。
-2. 從最新的 `main` 建立 #3 分支：修正 `typecheck` 指令、新增 ESLint 設定、CI 加跑 lint 與測試。
+1. 確認後推送 `feature/ci-quality-gate`，開 PR 合併 #3，並確認 GitHub Actions 部署成功。
+2. 從最新的 `main` 建立 #4 分支：移除 PWA、提供自我解除的 `sw.js`、移除未使用依賴（含 `@unocss/preset-web-fonts`）。
