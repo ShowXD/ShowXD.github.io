@@ -11,7 +11,6 @@
 - **框架：** Vue 3 + TypeScript
 - **建構工具：** Vite 6
 - **CSS：** UnoCSS（Utility-first）
-- **PWA：** vite-plugin-pwa
 - **聯絡表單：** Formspree
 - **部署：** GitHub Pages（透過 GitHub Actions）
 
@@ -23,7 +22,6 @@
 - 自訂游標
 - **語言切換** — English / 繁體中文（儲存於 localStorage）
 - 聯絡表單（Formspree）
-- PWA 支援（可安裝）
 - 完整響應式設計
 
 ## 本地開發
