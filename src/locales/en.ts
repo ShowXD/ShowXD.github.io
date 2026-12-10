@@ -2,6 +2,7 @@ export default {
   lang: 'EN',
   profile: {
     name: 'Xue Yi-Zhan',
+    location: 'Taiwan',
   },
   nav: {
     home: 'Home',
@@ -13,11 +14,12 @@ export default {
   },
   hero: {
     greeting: "Hi, I'm",
-    taglines: ['Backend Engineer', 'Python Developer', 'Data-Driven Backend Engineer', 'Backend Engineer with AI & Machine Learning Experience'],
-    bio: `I am a data-driven backend engineer with a strong foundation in Python, AI, and data analysis.
-  I specialize in building scalable RESTful APIs, designing robust and maintainable data models,
-  and integrating machine learning pipelines into production systems. I value clean architecture
-  and strive to transform raw data into valuable and actionable information.`,
+    taglines: ['Software Engineer', 'Python Engineer', 'Backend & Systems Engineering'],
+    bio: `I'm a software engineer working in Python, focused on backend and systems engineering.
+  My work covers backend development, real-time video streaming, network communication and device integration,
+  server deployment and operations, and automated testing with CI/CD.
+  I hold a master's degree in Information Engineering from Feng Chia University.
+  In the long term, I'm working toward AI infrastructure and distributed systems.`,
     cta_work: 'View My Work',
     cta_contact: 'Contact Me',
   },
@@ -25,96 +27,93 @@ export default {
     title: 'About Me',
     subtitle: 'A brief introduction to who I am and what I do.',
     who_am_i: 'Who am I?',
-    available: 'Available for opportunities',
-    stats: {
-      years_exp: 'Years Experience',
-      projects: 'Projects Completed',
-      technologies: 'Technologies',
-      repos: 'GitHub Repos',
-    },
   },
   skills: {
     title: 'Skills',
-    subtitle: 'Technologies and tools I work with on a regular basis.',
+    subtitle: 'Tools and technologies I have used in actual work or research.',
+    exploring_title: 'Currently Exploring',
+    exploring_note: 'Topics I am studying, not yet part of my professional experience.',
     categories: {
       all: 'All',
-      backend: 'Backend',
-      database: 'Database',
-      ai: 'AI / ML',
-      devops: 'DevOps',
-      frontend: 'Frontend',
+      languages: 'Languages',
+      backend: 'Backend & Database',
+      infrastructure: 'Infrastructure & Systems',
+      networking: 'Networking & Streaming',
+      testing: 'Testing & DevSecOps',
+      ai: 'AI & Machine Learning',
     },
   },
   projects: {
     title: 'Projects',
-    subtitle: "A selection of things I've built — from side projects to production apps.",
-    featured: 'Featured',
+    subtitle: 'Selected work from my job, graduate research, and studies.',
     view_source: 'View source code',
     view_demo: 'View live demo',
     categories: {
       all: 'All Projects',
-      fullstack: 'Full Stack',
-      frontend: 'Frontend',
-      backend: 'Backend',
+      work: 'Work',
+      research: 'Research',
+      academic: 'Academic',
+      personal: 'Personal',
     },
     items: {
-      'project-1': {
-        description: 'A real-time developer dashboard that aggregates GitHub activity, CI/CD status, and deployment metrics in one beautiful interface.',
+      'video-streaming': {
+        description: 'Real-time video streaming, network communication, and device integration in my current role. Implementation details are not disclosed to protect confidential information.',
       },
-      'project-2': {
-        description: 'An in-browser pixel art editor with layer support, animation timeline, and one-click export to GIF/PNG formats.',
+      'ai-programming-education': {
+        description: 'My master\'s research: an AI-assisted programming education platform that integrates a self-fine-tuned LLM with prompt engineering and provides an online code editing and execution environment.',
       },
-      'project-3': {
-        description: 'A minimalist note-taking app with markdown support, tag-based organization, and local-first sync via IndexedDB.',
+      'neural-network-comparison': {
+        description: 'A collaboration with a finance professor comparing neural network models. I was responsible for data cleaning, feature processing, vectorization, and model prediction.',
       },
-      'project-4': {
-        description: 'A lightweight REST API mock server with request recording, response templating, and team sharing via JSON exports.',
+      'vision-transport': {
+        description: 'An undergraduate project: a vision-based obstacle-avoidance delivery system built on Jetson Nano.',
       },
-      'project-5': {
-        description: 'A collection of reusable Vue 3 chart components built on top of D3.js, supporting 12+ chart types with dark mode.',
+      'smart-security-door': {
+        description: 'An undergraduate project: a smart security door built with Arduino and servo motors.',
       },
-      'project-6': {
-        description: 'A team task management API built with Python and Flask, featuring JWT auth, WebSocket notifications, and role-based permissions.',
+      'personal-website': {
+        description: 'This website: a bilingual (English / Traditional Chinese) personal site built with Vue 3, TypeScript, and UnoCSS, deployed to GitHub Pages with GitHub Actions.',
       },
     },
   },
   experience: {
     title: 'Experience',
-    subtitle: 'My professional journey and educational background.',
+    subtitle: 'My professional work and education.',
     items: {
-      'exp-1': {
+      'current-role': {
+        role: 'Python Engineer',
+        period: 'Present',
         description: [
-          'Led the migration of a legacy jQuery application to Vue 3, reducing bundle size by 40% and improving Lighthouse scores from 62 to 94.',
-          'Designed and implemented a real-time dashboard feature serving 10,000+ daily active users.',
-          'Mentored 3 junior developers and established frontend code review standards.',
+          'Python software development, and backend system development and maintenance.',
+          'Real-time video streaming, network communication, and device integration.',
+          'Server deployment and system operations.',
+          'Automated testing, CI/CD, and code quality and security scanning.',
         ],
       },
-      'exp-2': {
+      'masters': {
+        role: 'M.S., Information Engineering',
+        organization: 'Feng Chia University',
         description: [
-          'Built and shipped 4 SaaS products from zero to production, handling both frontend (Vue) and backend (Flask/Node.js) development.',
-          'Designed a microservices architecture using Docker and GitHub Actions, cutting deployment time by 60%.',
-          'Integrated Stripe payment processing and third-party OAuth for Google/GitHub login.',
+          'Research: an AI-assisted programming education platform integrating a self-fine-tuned LLM and prompt engineering, with an online coding and execution environment.',
+          'Maintained a professor\'s Django website.',
+          'Collaborated with a finance professor on comparing neural network models; responsible for data cleaning, feature processing, vectorization, and model prediction.',
         ],
       },
-      'exp-3': {
+      'undergraduate': {
+        role: 'Undergraduate Studies',
         description: [
-          'Delivered 8 client projects including e-commerce stores, landing pages, and admin dashboards.',
-          'Specialized in performance optimization — all projects achieved 90+ Lighthouse scores.',
-        ],
-      },
-      'edu-1': {
-        description: [
-          'Graduated with First Class Honours. Thesis: "Performance Optimization Techniques for Single-Page Applications."',
-          'President of the Web Development Club, organized 12 workshops for 200+ students.',
+          'Studied Python, JavaScript, and algorithm design; self-taught backend development, database design, and server setup.',
+          'Took part in on-campus programming contests and the CPE; member of the AI research club.',
+          'Third place in a milk yield prediction competition.',
+          'Built a vision-based obstacle-avoidance delivery system on Jetson Nano, and a smart security door with Arduino and servo motors.',
         ],
       },
     },
   },
   contact: {
     title: 'Get In Touch',
-    subtitle: "Have a project in mind? I'd love to hear from you.",
-    info_text: "I'm currently open to new opportunities — whether it's a full-time role, freelance project, or just a friendly conversation about tech. My inbox is always open!",
-    email_label: 'Email',
+    subtitle: 'Feel free to reach out.',
+    info_text: 'You can find me on GitHub and LinkedIn.',
     location_label: 'Location',
     find_me_on: 'Find me on',
     form: {
@@ -124,11 +123,11 @@ export default {
       message: 'Message',
       name_placeholder: 'John Doe',
       email_placeholder: 'john@example.com',
-      message_placeholder: 'Tell me about your project...',
+      message_placeholder: 'Your message...',
       submit: 'Send Message',
       submitting: 'Sending...',
       success: "Message sent! I'll get back to you soon.",
-      error: 'Something went wrong. Please try emailing directly.',
+      error: 'Something went wrong. Please reach out via GitHub or LinkedIn.',
       err_name: 'Name is required.',
       err_email: 'A valid email is required.',
       err_message: 'Message must be at least 10 characters.',

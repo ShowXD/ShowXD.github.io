@@ -3,7 +3,6 @@ import { ref, onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
 import ParticleBackground from '@/components/hero/ParticleBackground.vue'
 import TypewriterText from '@/components/hero/TypewriterText.vue'
-import { profile } from '@/data/profile'
 import { socialLinks } from '@/data/social'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
 

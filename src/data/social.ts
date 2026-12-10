@@ -1,28 +1,15 @@
 import type { SocialLink } from '@/types'
 
+// Only accounts confirmed by the owner. Do not add links by guessing usernames.
 export const socialLinks: SocialLink[] = [
   {
     name: 'GitHub',
-    url: 'https://github.com/showxd',
+    url: 'https://github.com/ShowXD',
     icon: 'i-simple-icons-github',
-    color: '#ffffff',
   },
   {
     name: 'LinkedIn',
-    url: 'https://linkedin.com/in/showxd',
+    url: 'https://www.linkedin.com/in/%E4%BD%BE%E5%B1%95-%E8%96%9B-0a410a19b/',
     icon: 'i-simple-icons-linkedin',
-    color: '#0A66C2',
-  },
-  {
-    name: 'Twitter / X',
-    url: 'https://x.com/showxd',
-    icon: 'i-simple-icons-x',
-    color: '#ffffff',
-  },
-  {
-    name: 'Email',
-    url: 'mailto:n16418113@gmail.com',
-    icon: 'i-mdi-email-outline',
-    color: '#EA4335',
   },
 ]

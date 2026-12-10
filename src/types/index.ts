@@ -1,28 +1,22 @@
+// User-facing text (titles, roles, descriptions) lives in src/locales, keyed by id.
+
 export interface Project {
   id: string
   title: string
   tags: string[]
-  category: string
+  category: 'work' | 'research' | 'academic' | 'personal'
   image?: string
   github?: string
   demo?: string
-  featured?: boolean
 }
 
 export interface Skill {
   name: string
-  level: number // 0-100
-  category: 'backend' | 'database' | 'ai' | 'devops' | 'frontend'
-  icon?: string
+  category: 'languages' | 'backend' | 'infrastructure' | 'networking' | 'testing' | 'ai'
 }
 
 export interface Experience {
   id: string
-  company: string
-  role: string
-  period: string
-  startDate: string
-  endDate?: string
   tags: string[]
   type: 'work' | 'education'
 }
@@ -31,12 +25,4 @@ export interface SocialLink {
   name: string
   url: string
   icon: string
-  color?: string
-}
-
-export interface Profile {
-  location: string
-  email: string
-  avatar: string
-  stats: { key: string; value: string }[]
 }

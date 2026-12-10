@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
 import type { Experience } from '@/types'
 
-const { tm } = useI18n()
+const { t, te, tm } = useI18n()
 
 const props = defineProps<{
   experience: Experience
@@ -15,7 +15,11 @@ const itemRef = ref<HTMLElement | null>(null)
 useScrollAnimation(itemRef, { threshold: 0.2 })
 
 const isLeft = computed(() => props.index % 2 === 0)
-const descriptions = computed(() => tm(`experience.items.${props.experience.id}.description`) as string[])
+const itemKey = computed(() => `experience.items.${props.experience.id}`)
+const descriptions = computed(() => tm(`${itemKey.value}.description`) as string[])
+// Organization and period are optional until the owner confirms them.
+const organizationKey = computed(() => `${itemKey.value}.organization`)
+const periodKey = computed(() => `${itemKey.value}.period`)
 </script>
 
 <template>
@@ -35,13 +39,13 @@ const descriptions = computed(() => tm(`experience.items.${props.experience.id}.
       <div class="card-header">
         <div>
           <h3 class="role-title">
-            {{ props.experience.role }}
+            {{ t(`${itemKey}.role`) }}
           </h3>
-          <p class="company-name gradient-primary">
-            {{ props.experience.company }}
+          <p v-if="te(organizationKey)" class="company-name gradient-primary">
+            {{ t(organizationKey) }}
           </p>
         </div>
-        <span class="period-badge">{{ props.experience.period }}</span>
+        <span v-if="te(periodKey)" class="period-badge">{{ t(periodKey) }}</span>
       </div>
 
       <ul class="desc-list">
