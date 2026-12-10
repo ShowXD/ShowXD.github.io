@@ -2,7 +2,7 @@ import {
   defineConfig,
   presetAttributify,
   presetIcons,
-  presetUno,
+  presetWind3,
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss'
@@ -38,8 +38,6 @@ const fonts = {
   mono: '"JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace',
 }
 
-// Not mapped into `theme.borderRadius` yet: that would silently change the
-// existing `rounded-*` utilities before the redesign (#6) replaces them.
 const radius = { sm: '6px', md: '8px', lg: '12px', full: '9999px' }
 
 const motion = {
@@ -49,20 +47,6 @@ const motion = {
 }
 
 const zIndex = { 'navbar': '100', 'overlay': '200', 'skip-link': '300' }
-
-// shortcut: pre-redesign palette kept so the current UI still renders; delete in #6
-// together with the legacy shortcuts below.
-const legacy = {
-  colors: {
-    bg: { DEFAULT: '#0a0a1a', surface: '#12122a', elevated: '#1a1a3a', overlay: '#1e1e42' },
-    primary: { DEFAULT: '#6C63FF', light: '#8B85FF', dark: '#4D45E0' },
-    accent: { cyan: '#00D9FF', pink: '#FF6B9D', gold: '#FFD93D', green: '#43E97B' },
-    text: { primary: '#E0E0FF', secondary: '#8888AA', muted: '#555577' },
-  },
-  variables: {
-    'gradient-primary': 'linear-gradient(135deg, #6C63FF 0%, #00D9FF 100%)',
-  },
-}
 
 function flatten(prefix: string, tokens: Record<string, unknown>): string[] {
   return Object.entries(tokens).flatMap(([key, value]) => {
@@ -75,17 +59,21 @@ function flatten(prefix: string, tokens: Record<string, unknown>): string[] {
 
 const rootVariables = [
   ...flatten('--color', colors),
-  ...flatten('--color', legacy.colors),
   ...flatten('--font', fonts),
   ...flatten('--radius', radius),
   ...flatten('-', motion),
   ...flatten('--z', zIndex),
-  ...flatten('-', legacy.variables),
 ]
 
 export default defineConfig({
+  content: {
+    pipeline: {
+      // src/data holds icon class names (e.g. social links); plain .ts files are not scanned by default.
+      include: [/\.(vue|[jt]sx|html)($|\?)/, /src[\\/]data[\\/].*\.ts$/],
+    },
+  },
   presets: [
-    presetUno(),
+    presetWind3(),
     presetAttributify(),
     presetIcons({
       scale: 1.2,
@@ -104,28 +92,34 @@ export default defineConfig({
     { getCSS: () => `:root { ${rootVariables.join(' ')} }` },
   ],
   theme: {
-    colors: {
-      ...legacy.colors,
-      ...colors,
-      accent: { ...legacy.colors.accent, ...colors.accent },
-    },
-    fontFamily: {
-      ...fonts,
-      display: fonts.sans,
-    },
+    colors,
+    fontFamily: fonts,
+    borderRadius: radius,
   },
   shortcuts: {
-    'container-section': 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8',
-    // Legacy shortcuts (see `legacy` above).
-    'heading-xl': 'font-display font-700 text-4xl sm:text-5xl lg:text-6xl text-text-primary',
-    'heading-lg': 'font-display font-600 text-3xl sm:text-4xl text-text-primary',
-    'heading-md': 'font-display font-600 text-2xl sm:text-3xl text-text-primary',
-    'body-text': 'font-sans text-base text-text-secondary leading-relaxed',
-    'gradient-primary': 'bg-gradient-to-r from-primary to-accent-cyan bg-clip-text text-transparent',
-    'glass-card': 'bg-bg-surface/60 backdrop-blur-md border border-white/10 rounded-2xl',
-    'btn-primary': 'px-6 py-3 rounded-xl font-600 text-white bg-gradient-to-r from-primary to-accent-cyan hover:opacity-90 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_20px_rgba(108,99,255,0.5)]',
-    'btn-outline': 'px-6 py-3 rounded-xl font-600 text-primary border border-primary/50 hover:bg-primary/10 transition-all duration-300',
-    'tech-tag': 'px-3 py-1 rounded-full text-xs font-500 bg-primary/15 text-primary border border-primary/30',
-    'section-base': 'py-20 sm:py-24',
+    // Layout
+    'container-page': 'mx-auto w-full max-w-[1120px] px-4 min-[480px]:px-6',
+    'reading-width': 'max-w-[720px]',
+
+    // Typography scale (DESIGN.md front matter). CJK overrides live in main.css.
+    'type-display': 'font-sans font-600 text-[clamp(2.25rem,6vw,3.5rem)] leading-[1.08] tracking-[-0.03em] text-ink',
+    'type-title-lg': 'font-600 text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.15] tracking-[-0.02em] text-ink',
+    'type-card-title': 'font-600 text-[1.125rem] leading-[1.35] tracking-[-0.01em] text-ink',
+    'type-body-lg': 'text-[1.125rem] leading-[1.6]',
+    'type-body': 'text-base leading-[1.65]',
+    'type-body-sm': 'text-sm leading-[1.6]',
+    'type-caption': 'text-[0.8125rem] leading-[1.5]',
+    'type-label': 'text-sm font-500 leading-[1.2]',
+    'type-eyebrow': 'font-mono text-xs leading-[1.4] tracking-[0.08em] uppercase text-ink-tertiary',
+    'type-meta': 'font-mono text-[0.8125rem] leading-[1.5] text-ink-tertiary',
+
+    // Components
+    'section-block': 'border-t border-line-subtle py-16 md:py-24',
+    'card': 'bg-surface-1 border border-line-subtle rounded-lg p-6',
+    'tag': 'inline-flex items-center px-2 py-0.5 rounded-sm border border-line-subtle type-caption text-ink-secondary',
+    'text-link': 'text-accent underline-offset-4 decoration-1 hover:(text-accent-hover underline) focus-visible:underline transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)]',
+    'btn': 'inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md type-label transition-colors duration-[var(--duration-fast)] ease-[var(--ease-standard)]',
+    'btn-primary': 'btn bg-accent text-accent-contrast hover:bg-accent-hover',
+    'btn-secondary': 'btn bg-surface-1 text-ink border border-line-strong hover:bg-surface-2',
   },
 })

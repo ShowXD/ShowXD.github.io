@@ -1,40 +1,58 @@
 export default {
-  lang: 'EN',
   profile: {
     name: 'Xue Yi-Zhan',
     location: 'Taiwan',
   },
   nav: {
-    home: 'Home',
-    about: 'About',
-    skills: 'Skills',
-    projects: 'Projects',
-    experience: 'Experience',
-    contact: 'Contact',
+    'label': 'Main',
+    'skip_to_content': 'Skip to content',
+    'menu': 'Menu',
+    'language_toggle': '中文',
+    'switch_language': 'Switch language to Traditional Chinese',
+    'principles': 'Principles',
+    'work': 'Work',
+    'experience': 'Experience',
+    'toolbox': 'Toolbox',
+    'beyond-code': 'Beyond code',
+    'contact': 'Contact',
   },
   hero: {
-    greeting: 'Hi, I\'m',
     taglines: ['Software Engineer', 'Python Engineer', 'Backend & Systems Engineering'],
     bio: `I'm a software engineer working in Python, focused on backend and systems engineering.
   My work covers backend development, real-time video streaming, network communication and device integration,
   server deployment and operations, and automated testing with CI/CD.
   I hold a master's degree in Information Engineering from Feng Chia University.
   In the long term, I'm working toward AI infrastructure and distributed systems.`,
-    cta_work: 'View My Work',
-    cta_contact: 'Contact Me',
+    cta_work: 'View work',
+    cta_contact: 'Contact',
   },
-  about: {
-    title: 'About Me',
-    subtitle: 'A brief introduction to who I am and what I do.',
-    who_am_i: 'Who am I?',
+  principles: {
+    title: 'Engineering principles',
+    items: {
+      correctness: {
+        title: 'Correctness before cleverness',
+        description: 'Code that is obviously right is worth more than code that is merely impressive.',
+      },
+      clarity: {
+        title: 'Clarity over complexity',
+        description: 'Complexity has to be justified by an actual requirement.',
+      },
+      evidence: {
+        title: 'Evidence over assumptions',
+        description: 'Decisions follow measurements, logs and tests rather than guesses.',
+      },
+      maintainability: {
+        title: 'Maintainability over shortcuts',
+        description: 'Code is read and changed far more often than it is written.',
+      },
+    },
   },
   skills: {
-    title: 'Skills',
+    title: 'Toolbox',
     subtitle: 'Tools and technologies I have used in actual work or research.',
     exploring_title: 'Currently Exploring',
     exploring_note: 'Topics I am studying, not yet part of my professional experience.',
     categories: {
-      all: 'All',
       languages: 'Languages',
       backend: 'Backend & Database',
       infrastructure: 'Infrastructure & Systems',
@@ -44,10 +62,11 @@ export default {
     },
   },
   projects: {
-    title: 'Projects',
+    title: 'Selected work',
     subtitle: 'Selected work from my job, graduate research, and studies.',
-    view_source: 'View source code',
-    view_demo: 'View live demo',
+    filter_label: 'Filter projects by category',
+    view_source: 'Source code',
+    view_demo: 'Live demo',
     categories: {
       all: 'All Projects',
       work: 'Work',
@@ -79,6 +98,10 @@ export default {
   experience: {
     title: 'Experience',
     subtitle: 'My professional work and education.',
+    types: {
+      work: 'Work',
+      education: 'Education',
+    },
     items: {
       'current-role': {
         role: 'Python Engineer',
@@ -110,14 +133,22 @@ export default {
       },
     },
   },
+  beyond: {
+    title: 'Beyond code',
+    subtitle: 'Outside of engineering, my time usually goes to:',
+    items: {
+      'japanese-music': 'Japanese music',
+      'anime': 'Anime',
+      'games': 'Games',
+      'travel': 'Travel',
+    },
+  },
   contact: {
-    title: 'Get In Touch',
-    subtitle: 'Feel free to reach out.',
-    info_text: 'You can find me on GitHub and LinkedIn.',
-    location_label: 'Location',
-    find_me_on: 'Find me on',
+    title: 'Contact',
+    subtitle: 'The best way to reach me is through GitHub or LinkedIn.',
+    external: 'opens in a new tab',
   },
   footer: {
-    built_with: 'Built with Vue 3, UnoCSS &',
+    built_with: 'Built with Vue 3, TypeScript and UnoCSS.',
   },
 }

@@ -6,7 +6,7 @@ import ProjectCard from '@/components/projects/ProjectCard.vue'
 import { projectCategories, projects } from '@/data/projects'
 
 const { t } = useI18n()
-const activeFilter = ref('all')
+const activeFilter = ref<string>('all')
 
 const filteredProjects = computed(() =>
   activeFilter.value === 'all'
@@ -16,99 +16,51 @@ const filteredProjects = computed(() =>
 </script>
 
 <template>
-  <SectionWrapper
-    id="projects"
-    :title="t('projects.title')"
-    :subtitle="t('projects.subtitle')"
-  >
-    <div class="project-filters">
+  <SectionWrapper id="work" :title="t('projects.title')" :lead="t('projects.subtitle')">
+    <fieldset class="flex flex-wrap gap-2 mb-8 min-w-0 border-0">
+      <legend class="sr-only">
+        {{ t('projects.filter_label') }}
+      </legend>
       <button
         v-for="cat in projectCategories"
         :key="cat.key"
-        class="filter-btn"
-        :class="{ active: activeFilter === cat.key }"
+        type="button"
+        class="filter-button type-label"
+        :aria-pressed="activeFilter === cat.key"
         @click="activeFilter = cat.key"
       >
         {{ t(`projects.categories.${cat.key}`) }}
       </button>
-    </div>
+    </fieldset>
 
-    <TransitionGroup name="project-grid" tag="div" class="projects-grid">
-      <ProjectCard
-        v-for="project in filteredProjects"
-        :key="project.id"
-        :project="project"
-      />
-    </TransitionGroup>
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <li v-for="project in filteredProjects" :key="project.id" class="flex">
+        <ProjectCard :project="project" />
+      </li>
+    </ul>
   </SectionWrapper>
 </template>
 
 <style scoped>
-.project-filters {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.5rem;
+.filter-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--color-line-subtle);
+  border-radius: var(--radius-md);
+  color: var(--color-ink-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
 
-.filter-btn {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--color-text-secondary);
-  padding: 0.4rem 1.25rem;
-  border-radius: 2rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  font-family: var(--font-sans);
-  transition: all 0.2s ease;
+.filter-button:hover {
+  color: var(--color-ink);
+  border-color: var(--color-line-strong);
 }
 
-.filter-btn:hover {
-  border-color: rgba(108, 99, 255, 0.4);
-  color: var(--color-text-primary);
-}
-
-.filter-btn.active {
-  background: rgba(108, 99, 255, 0.15);
-  border-color: rgba(108, 99, 255, 0.5);
-  color: var(--color-primary);
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-@media (min-width: 640px) {
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .projects-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.project-grid-enter-active {
-  transition: all 0.4s ease;
-}
-.project-grid-leave-active {
-  transition: all 0.3s ease;
-  position: absolute;
-}
-.project-grid-enter-from {
-  opacity: 0;
-  transform: scale(0.95) translateY(20px);
-}
-.project-grid-leave-to {
-  opacity: 0;
-  transform: scale(0.95);
-}
-.project-grid-move {
-  transition: transform 0.4s ease;
+.filter-button[aria-pressed='true'] {
+  color: var(--color-ink);
+  background: var(--color-surface-2);
+  border-color: var(--color-line-strong);
 }
 </style>

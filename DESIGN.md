@@ -321,5 +321,6 @@ Check at 375, 768, 1280 and 1440px in both languages before shipping layout chan
 
 ## Implementation status
 
-- Implemented in `uno.config.ts`: colors, font families, radius, motion and z-index tokens (as theme colors and CSS variables), self-hosted fonts.
-- Pending in #6: typography and component shortcuts, CJK rules, and migration of existing components off the legacy palette. The legacy palette in `uno.config.ts` exists only so the current UI renders until then.
+- `uno.config.ts`: colors, font families, radius (as `rounded-sm|md|lg|full`), motion and z-index tokens, exposed as theme values and CSS variables; typography shortcuts (`type-*`) and component shortcuts (`container-page`, `section-block`, `card`, `tag`, `text-link`, `btn-primary`, `btn-secondary`).
+- `src/styles/main.css`: self-hosted fonts, focus ring, CJK rules under `:lang(zh-TW)`, reduced-motion overrides.
+- Content entrance animations are not used: every section is visible without motion.

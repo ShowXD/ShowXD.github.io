@@ -1,38 +1,57 @@
 export default {
-  lang: '中',
   profile: {
     name: '薛佾展',
     location: '台灣',
   },
   nav: {
-    home: '首頁',
-    about: '關於我',
-    skills: '技能',
-    projects: '專案',
-    experience: '經歷',
-    contact: '聯絡方式',
+    'label': '主要導覽',
+    'skip_to_content': '跳至主要內容',
+    'menu': '選單',
+    'language_toggle': 'EN',
+    'switch_language': '切換為英文',
+    'principles': '原則',
+    'work': '作品',
+    'experience': '經歷',
+    'toolbox': '工具',
+    'beyond-code': '工作之外',
+    'contact': '聯絡',
   },
   hero: {
-    greeting: 'Hello，我是',
     taglines: ['軟體工程師', 'Python 工程師', '後端與系統工程'],
-    bio: `我是一名以 Python 為主要語言的軟體工程師，專注於後端與系統工程。
-  工作內容涵蓋後端開發、即時影像串流、網路通訊與設備整合、伺服器部署與維運，以及自動化測試與 CI/CD。
-  我畢業於逢甲大學資訊工程碩士班，長期發展方向為 AI Infrastructure 與 Distributed Systems。`,
+    // One string: a line break would render as a stray space between Chinese sentences.
+    bio: '我是一名以 Python 為主要語言的軟體工程師，專注於後端與系統工程。'
+      + '工作內容涵蓋後端開發、即時影像串流、網路通訊與設備整合、伺服器部署與維運，以及自動化測試與 CI/CD。'
+      + '我畢業於逢甲大學資訊工程碩士班，長期發展方向為 AI Infrastructure 與 Distributed Systems。',
     cta_work: '查看作品',
     cta_contact: '聯絡方式',
   },
-  about: {
-    title: '關於我',
-    subtitle: '簡單介紹一下我是誰，以及我做些什麼。',
-    who_am_i: '我是誰？',
+  principles: {
+    title: '工程原則',
+    items: {
+      correctness: {
+        title: '正確優先於巧妙',
+        description: '明顯正確的程式碼，比只是看起來厲害的程式碼更有價值。',
+      },
+      clarity: {
+        title: '清晰優先於複雜',
+        description: '複雜度必須有實際需求作為理由。',
+      },
+      evidence: {
+        title: '證據優先於假設',
+        description: '依據量測、日誌與測試做決定，而不是猜測。',
+      },
+      maintainability: {
+        title: '可維護性優先於捷徑',
+        description: '程式碼被閱讀與修改的次數，遠多於被撰寫的次數。',
+      },
+    },
   },
   skills: {
-    title: '技能',
+    title: '技術工具',
     subtitle: '實際在工作或研究中使用過的技術與工具。',
     exploring_title: '目前學習中',
     exploring_note: '正在學習的主題，尚未列為實務經驗。',
     categories: {
-      all: '全部',
       languages: '程式語言',
       backend: '後端與資料庫',
       infrastructure: '基礎架構與系統',
@@ -42,10 +61,11 @@ export default {
     },
   },
   projects: {
-    title: '專案',
+    title: '精選作品',
     subtitle: '來自工作、研究所研究與大學時期的作品。',
-    view_source: '查看原始碼',
-    view_demo: '查看線上展示',
+    filter_label: '依類別篩選專案',
+    view_source: '原始碼',
+    view_demo: '線上展示',
     categories: {
       all: '所有專案',
       work: '工作',
@@ -77,6 +97,10 @@ export default {
   experience: {
     title: '經歷',
     subtitle: '工作與學歷。',
+    types: {
+      work: '工作',
+      education: '學歷',
+    },
     items: {
       'current-role': {
         role: 'Python 工程師',
@@ -108,14 +132,22 @@ export default {
       },
     },
   },
+  beyond: {
+    title: '工作之外',
+    subtitle: '工程之外，我的時間通常花在：',
+    items: {
+      'japanese-music': '日系音樂',
+      'anime': '動漫',
+      'games': '遊戲',
+      'travel': '旅行',
+    },
+  },
   contact: {
     title: '聯絡方式',
-    subtitle: '歡迎隨時聯絡。',
-    info_text: '可以透過 GitHub 或 LinkedIn 找到我。',
-    location_label: '所在地',
-    find_me_on: '找到我',
+    subtitle: '可以透過 GitHub 或 LinkedIn 與我聯絡。',
+    external: '在新分頁開啟',
   },
   footer: {
-    built_with: '使用 Vue 3、UnoCSS &',
+    built_with: '以 Vue 3、TypeScript 與 UnoCSS 建置。',
   },
 }

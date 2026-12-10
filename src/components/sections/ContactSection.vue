@@ -7,146 +7,31 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <SectionWrapper
-    id="contact"
-    :title="t('contact.title')"
-    :subtitle="t('contact.subtitle')"
-  >
-    <div class="contact-grid">
-      <div class="contact-info">
-        <p class="info-text">
-          {{ t('contact.info_text') }}
-        </p>
-
-        <div class="contact-details">
-          <div class="contact-detail-item">
-            <div class="detail-icon">
-              <span class="i-mdi-map-marker-outline text-primary" />
-            </div>
-            <div>
-              <p class="detail-label">
-                {{ t('contact.location_label') }}
-              </p>
-              <p class="detail-value">
-                {{ t('profile.location') }}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="social-section">
-          <p class="social-title">
-            {{ t('contact.find_me_on') }}
-          </p>
-          <div class="social-links">
-            <a
-              v-for="link in socialLinks"
-              :key="link.name"
-              :href="link.url"
-              :aria-label="link.name"
-              class="social-card glass-card"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span :class="link.icon" class="text-2xl" />
-              <span class="social-name">{{ link.name }}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+  <SectionWrapper id="contact" :title="t('contact.title')" :lead="t('contact.subtitle')">
+    <ul class="reading-width border-b border-line-subtle">
+      <li v-for="link in socialLinks" :key="link.name" class="border-t border-line-subtle">
+        <a
+          :href="link.url"
+          class="contact-link flex items-center gap-3 min-h-14 type-body"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span :class="link.icon" class="text-lg text-ink-tertiary" aria-hidden="true" />
+          <span class="text-ink">{{ link.name }}</span>
+          <span class="sr-only">({{ t('contact.external') }})</span>
+          <span class="i-mdi-arrow-top-right ml-auto text-ink-tertiary" aria-hidden="true" />
+        </a>
+      </li>
+    </ul>
   </SectionWrapper>
 </template>
 
 <style scoped>
-.contact-grid {
-  max-width: 36rem;
+.contact-link span {
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
-.info-text {
-  color: var(--color-text-secondary);
-  line-height: 1.8;
-  margin-bottom: 2rem;
-  font-size: 1rem;
-}
-
-.contact-details {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
-}
-
-.contact-detail-item {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  text-decoration: none;
-  transition: transform 0.2s ease;
-}
-
-a.contact-detail-item:hover {
-  transform: translateX(4px);
-}
-
-.detail-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 0.75rem;
-  background: rgba(108, 99, 255, 0.1);
-  border: 1px solid rgba(108, 99, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.detail-label {
-  font-size: 0.75rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 500;
-}
-
-.detail-value {
-  font-size: 0.925rem;
-  color: var(--color-text-primary);
-}
-
-.social-title {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-  margin-bottom: 1rem;
-}
-
-.social-links {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-}
-
-.social-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1rem 0.75rem !important;
-  color: var(--color-text-secondary);
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.social-card:hover {
-  color: var(--color-primary);
-  transform: translateY(-3px);
-}
-
-.social-name {
-  font-size: 0.75rem;
-  font-weight: 500;
+.contact-link:hover span:not(.sr-only) {
+  color: var(--color-accent-hover);
 }
 </style>

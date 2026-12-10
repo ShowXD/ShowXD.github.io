@@ -37,51 +37,41 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  color-scheme: dark;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-bg);
-  color: var(--color-text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-secondary);
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--color-bg);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-primary);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary-light);
-}
-
-/* Selection */
 ::selection {
-  background: rgba(108, 99, 255, 0.3);
-  color: var(--color-text-primary);
+  background: rgb(127 167 209 / 0.3);
+  color: var(--color-ink);
 }
 
-/* Focus visible */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+/* The skip-link target is focused programmatically; it is not an interactive control. */
+#main-content:focus {
+  outline: none;
+}
+
+/* Keep anchored sections clear of the sticky 56px navigation. */
+section[id] {
+  scroll-margin-top: 56px;
 }
 
 ul,
 ol {
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
 a {
@@ -94,7 +84,26 @@ img {
   height: auto;
 }
 
-/* Reduced motion */
+/* CJK: negative tracking is for Latin only; Chinese glyphs fill the em box and need more leading. */
+:lang(zh-TW) h1,
+:lang(zh-TW) h2,
+:lang(zh-TW) h3 {
+  letter-spacing: 0;
+}
+
+:lang(zh-TW) .type-body-lg,
+:lang(zh-TW) .type-body,
+:lang(zh-TW) .type-body-sm {
+  line-height: 1.75;
+}
+
+/* Chinese is never set in the mono family. */
+:lang(zh-TW) .type-eyebrow,
+:lang(zh-TW) .type-meta {
+  font-family: var(--font-sans);
+  letter-spacing: 0.04em;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -104,32 +113,4 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-section {
-  position: relative;
-}
-
-/* Page transition */
-.page-enter-active,
-.page-leave-active {
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-.page-enter-from {
-  opacity: 0;
-  transform: translateY(20px);
-}
-.page-leave-to {
-  opacity: 0;
-  transform: translateY(-20px);
-}
-
-/* Fade transition */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
 }
