@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import SectionWrapper from '@/components/common/SectionWrapper.vue'
-import ContactForm from '@/components/contact/ContactForm.vue'
 import { socialLinks } from '@/data/social'
 
 const { t } = useI18n()
@@ -55,24 +54,13 @@ const { t } = useI18n()
           </div>
         </div>
       </div>
-
-      <ContactForm />
     </div>
   </SectionWrapper>
 </template>
 
 <style scoped>
 .contact-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3rem;
-}
-
-@media (min-width: 768px) {
-  .contact-grid {
-    grid-template-columns: 1fr 1.2fr;
-    align-items: start;
-  }
+  max-width: 36rem;
 }
 
 .info-text {

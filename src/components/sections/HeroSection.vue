@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import ParticleBackground from '@/components/hero/ParticleBackground.vue'
-import TypewriterText from '@/components/hero/TypewriterText.vue'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
 import { socialLinks } from '@/data/social'
 
@@ -25,9 +23,6 @@ onMounted(() => {
     ref="heroRef"
     class="hero-section"
   >
-    <ParticleBackground />
-    <div class="hero-gradient" aria-hidden="true" />
-
     <div class="container-section hero-content" :class="{ visible: isVisible }">
       <div class="hero-text">
         <p class="hero-greeting">
@@ -38,7 +33,7 @@ onMounted(() => {
           {{ t('profile.name') }}
         </h1>
         <h2 class="hero-tagline">
-          <TypewriterText :texts="tm('hero.taglines') as string[]" />
+          {{ (tm('hero.taglines') as string[]).join(' · ') }}
         </h2>
         <p class="hero-bio">
           {{ t('hero.bio') }}
@@ -89,16 +84,6 @@ onMounted(() => {
   position: relative;
   overflow: hidden;
   background: var(--color-bg);
-}
-
-.hero-gradient {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 20% 50%, rgba(108, 99, 255, 0.08) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 20%, rgba(0, 217, 255, 0.06) 0%, transparent 50%),
-              radial-gradient(ellipse at 50% 100%, rgba(255, 107, 157, 0.04) 0%, transparent 50%);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .hero-content {
@@ -198,17 +183,11 @@ onMounted(() => {
   justify-content: center;
   font-size: 1.2rem;
   transition: color 0.2s ease, border-color 0.2s ease;
-  animation: bounce 2s ease-in-out infinite;
   align-self: flex-start;
 }
 
 .scroll-indicator:hover {
   color: var(--color-primary);
   border-color: var(--color-primary);
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
 }
 </style>

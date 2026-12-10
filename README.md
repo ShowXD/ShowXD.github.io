@@ -11,17 +11,12 @@ Personal portfolio website for Xue Yi-Zhan (阿薛) — Backend Engineer.
 - **Framework:** Vue 3 + TypeScript
 - **Build Tool:** Vite 6
 - **CSS:** UnoCSS (utility-first)
-- **Contact Form:** Formspree
 - **Deployment:** GitHub Pages (via GitHub Actions)
 
 ## Features
 
-- Particle canvas background with mouse interaction
-- Typewriter hero animation
 - Scroll-triggered section reveal
-- Custom cursor
 - **Language switching** — English / 繁體中文 (persisted in localStorage)
-- Contact form (Formspree)
 - Fully responsive
 
 ## Local Development

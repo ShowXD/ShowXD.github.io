@@ -11,17 +11,12 @@
 - **框架：** Vue 3 + TypeScript
 - **建構工具：** Vite 6
 - **CSS：** UnoCSS（Utility-first）
-- **聯絡表單：** Formspree
 - **部署：** GitHub Pages（透過 GitHub Actions）
 
 ## 功能特色
 
-- 粒子互動背景（支援滑鼠互動）
-- 打字機動畫效果
 - 滾動觸發區塊顯示動畫
-- 自訂游標
 - **語言切換** — English / 繁體中文（儲存於 localStorage）
-- 聯絡表單（Formspree）
 - 完整響應式設計
 
 ## 本地開發

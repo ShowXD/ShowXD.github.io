@@ -14,8 +14,8 @@
 | #1 移除虛構內容並導入真實個人資料 | `fix/remove-fabricated-content` | 已合併（PR #8，`453eee3`），issue 已關閉 |
 | #2 建立 ShowXD 專屬設計規範與設計 token | `feature/design-system` | 已合併（PR #9，`5e112cb`），issue 已關閉 |
 | #3 建立 lint 與測試的 CI 品質門檻 | `feature/ci-quality-gate` | 已合併（PR #10，`5eae724`），issue 已關閉；含新門檻的部署已成功 |
-| #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | `refactor/remove-pwa` | 已實作並驗證，未推送 |
-| #5 移除聯絡表單與裝飾性特效 | 未建立 | 待辦 |
+| #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | `refactor/remove-pwa` | 已合併（PR #11，`385e4e9`），issue 已關閉；部署成功，gh-pages 已無 manifest 與 Workbox 檔案 |
+| #5 移除聯絡表單與裝飾性特效 | `refactor/remove-decorative-effects` | 已實作並驗證，未推送 |
 | #6 依新版設計規範重建頁面版面 | 未建立 | 待辦 |
 | #7 補齊 SEO 與語系 metadata | 未建立 | 待辦 |
 
@@ -68,15 +68,25 @@ dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 previe
 遷移測試：以目前線上的 `gh-pages` build 在 localhost 註冊舊 SW（確認有 `workbox-precache` 快取），再於同 origin 改為提供新 build 並重新整理，
 結果 SW 已解除註冊、不再控制頁面、Workbox 快取被刪除、另外建立的非 Workbox 快取保留，頁面顯示新版本。
 
+## #5 已完成內容
+
+- 刪除 `ContactForm`、`ParticleBackground`、`TypewriterText`、`CustomCursor`、`GlowCard`、`ScrollToTop`、`StatCounter` 元件，以及 `useCursor`、`useReducedMotion` composable。
+- Hero 移除粒子背景、漸層與彈跳動畫；tagline 改為靜態文字（以 ` · ` 串接），保留捲動指示按鈕（是否保留於 #6 決定）。
+- Contact 只保留社群連結，移除表單與 `contact.form` 翻譯字串。
+- 移除未使用的 `useStaggerAnimation`、`scrollToTop`（及其測試）、`main.css` 中的 `.gradient-text`／`.glass`／`.glow-*`，以及 `uno.config.ts` 的 `glow-*`、`z-cursor` 變數與 `gradient-pink`、`glow-card` shortcuts。
+- README 中英文移除 Formspree、粒子、打字機、自訂游標、聯絡表單的描述。
+
+驗證結果：`CI=true npm run lint`、`npm run typecheck`、vitest 10/10（少 1 個是刪除的 `scrollToTop` 測試）、build 均通過；
+dist 中所有 `var(--*)` 都有定義，src 與 dist 沒有 Formspree 或已刪除元件的引用。
+
 ## 已知問題（之後的 issue 處理）
 
 - `index.html` 引用 `/favicon.ico`，但 `public/` 沒有這個檔案（404）。於 #7 處理。
 - 測試檔被 `tsconfig.app.json` 排除，不在 typecheck 範圍內；目前由 vitest 執行時發現錯誤。
 - `<html lang>` 初始值寫死為 `zh-TW`，預設語系卻是 `en`（#7）。
-- 線上版本有註冊 `/sw.js`，移除 PWA 時必須提供自我解除的 `sw.js`（#4）。
-- `StatCounter.vue` 已不再被引用，留待 #5 一併移除。
+- `glass-card` shortcut（含 backdrop-blur）仍被 `TimelineItem`、`AboutSection`、`ContactSection` 使用，於 #6 遷移元件時移除。
+- `uno.config.ts` 使用的 `presetUno` 已被標為 deprecated（替代為 `presetWind3`），於 #6 評估替換。
 - `public/images/avatar.jpg` 已不再被引用但仍會被部署，是否刪除待確認（見下方 #13）。
-- README 仍提到 Formspree 聯絡表單（#5）。
 
 ## 待確認資訊
 
@@ -100,5 +110,5 @@ dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 previe
 
 ## 下一步
 
-1. 確認後推送 `refactor/remove-pwa`，開 PR 合併 #4，並確認部署成功。
-2. 從最新的 `main` 建立 #5 分支：移除聯絡表單與裝飾性特效（ContactForm、Particle、Cursor、Typewriter、GlowCard、StatCounter、ScrollToTop），並更新 README 中的 Formspree 描述。
+1. 確認後推送 `refactor/remove-decorative-effects`，開 PR 合併 #5，並確認部署成功。
+2. 從最新的 `main` 建立 #6 分支：依 DESIGN.md 重建頁面版面，並移除 legacy 配色與 shortcuts。

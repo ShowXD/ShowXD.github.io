@@ -15,12 +15,6 @@ describe('useSmoothScroll', () => {
     })
   })
 
-  it('scrollToTop calls window.scrollTo with top: 0', () => {
-    const { scrollToTop } = useSmoothScroll()
-    scrollToTop()
-    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' })
-  })
-
   it('scrollToSection does nothing when element is not found', () => {
     const { scrollToSection } = useSmoothScroll()
     // No element in DOM, should not throw
