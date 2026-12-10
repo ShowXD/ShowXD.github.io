@@ -1,15 +1,15 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import type { Experience } from '@/types'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useScrollAnimation } from '@/composables/useScrollAnimation'
-import type { Experience } from '@/types'
-
-const { t, te, tm } = useI18n()
 
 const props = defineProps<{
   experience: Experience
   index: number
 }>()
+
+const { t, te, tm } = useI18n()
 
 const itemRef = ref<HTMLElement | null>(null)
 useScrollAnimation(itemRef, { threshold: 0.2 })

@@ -1,4 +1,4 @@
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 
 export function useCursor() {
   const cursorX = ref(-100)
@@ -19,8 +19,10 @@ export function useCursor() {
   function animate() {
     const newDotX = lerp(dotX.value, targetX, 0.12)
     const newDotY = lerp(dotY.value, targetY, 0.12)
-    if (Math.abs(newDotX - dotX.value) > 0.1) dotX.value = newDotX
-    if (Math.abs(newDotY - dotY.value) > 0.1) dotY.value = newDotY
+    if (Math.abs(newDotX - dotX.value) > 0.1)
+      dotX.value = newDotX
+    if (Math.abs(newDotY - dotY.value) > 0.1)
+      dotY.value = newDotY
     animFrame = requestAnimationFrame(animate)
   }
 
@@ -29,7 +31,8 @@ export function useCursor() {
     targetY = e.clientY
     cursorX.value = e.clientX
     cursorY.value = e.clientY
-    if (!isVisible.value) isVisible.value = true
+    if (!isVisible.value)
+      isVisible.value = true
   }
 
   function onMouseEnterInteractive() {
@@ -49,7 +52,8 @@ export function useCursor() {
   }
 
   onMounted(() => {
-    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(pointer: coarse)').matches)
+      return
 
     document.addEventListener('mousemove', onMouseMove)
     animFrame = requestAnimationFrame(animate)

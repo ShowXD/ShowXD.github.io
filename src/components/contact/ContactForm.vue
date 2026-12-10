@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -37,7 +37,8 @@ function validate() {
 }
 
 async function onSubmit() {
-  if (!validate()) return
+  if (!validate())
+    return
 
   status.value = 'sending'
   try {
@@ -83,7 +84,7 @@ async function onSubmit() {
         :class="{ error: errors.name }"
         :placeholder="t('contact.form.name_placeholder')"
         autocomplete="name"
-      />
+      >
       <p v-if="errors.name" class="field-error">
         {{ errors.name }}
       </p>
@@ -99,7 +100,7 @@ async function onSubmit() {
         :class="{ error: errors.email }"
         :placeholder="t('contact.form.email_placeholder')"
         autocomplete="email"
-      />
+      >
       <p v-if="errors.email" class="field-error">
         {{ errors.email }}
       </p>

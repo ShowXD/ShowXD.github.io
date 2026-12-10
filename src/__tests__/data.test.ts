@@ -1,10 +1,10 @@
-import { describe, it, expect } from 'vitest'
+import { describe, expect, it } from 'vitest'
+import { experiences } from '@/data/experience'
+import { projects } from '@/data/projects'
+import { exploringTopics, skills } from '@/data/skills'
+import { socialLinks } from '@/data/social'
 import en from '@/locales/en'
 import zhTW from '@/locales/zh-TW'
-import { skills, exploringTopics } from '@/data/skills'
-import { projects } from '@/data/projects'
-import { experiences } from '@/data/experience'
-import { socialLinks } from '@/data/social'
 
 const locales = { en, 'zh-TW': zhTW }
 
@@ -14,13 +14,13 @@ function keyPaths(node: unknown, prefix = ''): string[] {
   return Object.entries(node).flatMap(([key, child]) => keyPaths(child, prefix ? `${prefix}.${key}` : key))
 }
 
-describe('Locales', () => {
+describe('locales', () => {
   it('have identical key structures', () => {
     expect(keyPaths(zhTW).sort()).toEqual(keyPaths(en).sort())
   })
 })
 
-describe.each(Object.entries(locales))('Content in %s', (_, messages) => {
+describe.each(Object.entries(locales))('content in %s', (_, messages) => {
   it('describes every project', () => {
     projects.forEach((project) => {
       const item = messages.projects.items[project.id as keyof typeof messages.projects.items]
@@ -37,14 +37,14 @@ describe.each(Object.entries(locales))('Content in %s', (_, messages) => {
   })
 })
 
-describe('Skills', () => {
+describe('skills', () => {
   it('keeps topics being studied separate from practiced skills', () => {
     const practiced = new Set(skills.map(skill => skill.name))
     exploringTopics.forEach(topic => expect(practiced.has(topic), topic).toBe(false))
   })
 })
 
-describe('Links', () => {
+describe('links', () => {
   const urls = [
     ...socialLinks.map(link => link.url),
     ...projects.flatMap(project => [project.github, project.demo, project.image]).filter(Boolean),

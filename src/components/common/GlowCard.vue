@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<Props>(), {
   <component
     :is="props.tag"
     class="glow-card"
-    :class="[props.padding, { 'hoverable': props.hoverable }]"
+    :class="[props.padding, { hoverable: props.hoverable }]"
   >
     <slot />
   </component>

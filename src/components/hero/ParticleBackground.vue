@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useReducedMotion } from '@/composables/useReducedMotion'
 
 const { prefersReducedMotion } = useReducedMotion()
@@ -45,7 +45,8 @@ function draw() {
     animFrame = requestAnimationFrame(draw)
     return
   }
-  if (!ctx || !canvasRef.value) return
+  if (!ctx || !canvasRef.value)
+    return
   const { width, height } = canvasRef.value
 
   ctx.clearRect(0, 0, width, height)
@@ -54,12 +55,17 @@ function draw() {
     p.x += p.vx
     p.y += p.vy
     p.alpha += p.alphaDir
-    if (p.alpha > 0.8 || p.alpha < 0.1) p.alphaDir *= -1
+    if (p.alpha > 0.8 || p.alpha < 0.1)
+      p.alphaDir *= -1
 
-    if (p.x < 0) p.x = width
-    if (p.x > width) p.x = 0
-    if (p.y < 0) p.y = height
-    if (p.y > height) p.y = 0
+    if (p.x < 0)
+      p.x = width
+    if (p.x > width)
+      p.x = 0
+    if (p.y < 0)
+      p.y = height
+    if (p.y > height)
+      p.y = 0
 
     const dx = p.x - mouse.x
     const dy = p.y - mouse.y
@@ -99,7 +105,8 @@ function draw() {
 }
 
 function resize() {
-  if (!canvasRef.value) return
+  if (!canvasRef.value)
+    return
   canvasRef.value.width = window.innerWidth
   canvasRef.value.height = window.innerHeight
   initParticles(canvasRef.value.width, canvasRef.value.height)
@@ -111,7 +118,8 @@ function onMouseMove(e: MouseEvent) {
 }
 
 onMounted(() => {
-  if (!canvasRef.value || prefersReducedMotion.value) return
+  if (!canvasRef.value || prefersReducedMotion.value)
+    return
 
   ctx = canvasRef.value.getContext('2d')
   resize()

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import SectionWrapper from '@/components/common/SectionWrapper.vue'
 import ProjectCard from '@/components/projects/ProjectCard.vue'
-import { projects, projectCategories } from '@/data/projects'
+import { projectCategories, projects } from '@/data/projects'
 
 const { t } = useI18n()
 const activeFilter = ref('all')

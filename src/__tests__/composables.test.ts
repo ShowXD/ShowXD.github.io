@@ -1,6 +1,6 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { navSections } from '@/composables/useActiveSection'
+import { useSmoothScroll } from '@/composables/useSmoothScroll'
 
 describe('useSmoothScroll', () => {
   beforeEach(() => {

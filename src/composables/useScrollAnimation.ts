@@ -1,4 +1,5 @@
-import { onMounted, onUnmounted, type Ref } from 'vue'
+import type { Ref } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 
 export function useScrollAnimation(
   target: Ref<HTMLElement | null>,
@@ -13,14 +14,16 @@ export function useScrollAnimation(
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {
-    if (!target.value) return
+    if (!target.value)
+      return
 
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add(className)
-            if (once) observer?.unobserve(entry.target)
+            if (once)
+              observer?.unobserve(entry.target)
           }
           else if (!once) {
             entry.target.classList.remove(className)
@@ -45,7 +48,8 @@ export function useStaggerAnimation(
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {
-    if (!targets.value.length) return
+    if (!targets.value.length)
+      return
 
     observer = new IntersectionObserver(
       (entries) => {

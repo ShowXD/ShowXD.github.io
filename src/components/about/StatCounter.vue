@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 
 interface Props {
   value: string
@@ -16,7 +16,8 @@ const isAnimated = ref(false)
 const elRef = ref<HTMLElement | null>(null)
 
 function animateCount() {
-  if (isAnimated.value) return
+  if (isAnimated.value)
+    return
   isAnimated.value = true
 
   const numericPart = Number.parseInt(props.value.replace(/\D/g, ''))
@@ -33,17 +34,19 @@ function animateCount() {
   function update(now: number) {
     const elapsed = now - startTime
     const progress = Math.min(elapsed / duration, 1)
-    const eased = 1 - Math.pow(1 - progress, 3)
+    const eased = 1 - (1 - progress) ** 3
     displayValue.value = Math.floor(eased * numericPart) + suffix
 
-    if (progress < 1) requestAnimationFrame(update)
+    if (progress < 1)
+      requestAnimationFrame(update)
   }
 
   setTimeout(() => requestAnimationFrame(update), props.delay)
 }
 
 onMounted(() => {
-  if (!elRef.value) return
+  if (!elRef.value)
+    return
 
   const observer = new IntersectionObserver(
     (entries) => {

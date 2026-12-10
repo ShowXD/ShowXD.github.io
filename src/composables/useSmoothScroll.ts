@@ -1,7 +1,8 @@
 export function useSmoothScroll() {
   function scrollToSection(sectionId: string) {
     const el = document.getElementById(sectionId)
-    if (!el) return
+    if (!el)
+      return
 
     const navHeight = 72
     const top = el.getBoundingClientRect().top + window.scrollY - navHeight

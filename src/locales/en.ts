@@ -13,7 +13,7 @@ export default {
     contact: 'Contact',
   },
   hero: {
-    greeting: "Hi, I'm",
+    greeting: 'Hi, I\'m',
     taglines: ['Software Engineer', 'Python Engineer', 'Backend & Systems Engineering'],
     bio: `I'm a software engineer working in Python, focused on backend and systems engineering.
   My work covers backend development, real-time video streaming, network communication and device integration,
@@ -126,7 +126,7 @@ export default {
       message_placeholder: 'Your message...',
       submit: 'Send Message',
       submitting: 'Sending...',
-      success: "Message sent! I'll get back to you soon.",
+      success: 'Message sent! I\'ll get back to you soon.',
       error: 'Something went wrong. Please reach out via GitHub or LinkedIn.',
       err_name: 'Name is required.',
       err_email: 'A valid email is required.',

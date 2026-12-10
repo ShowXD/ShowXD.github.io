@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useActiveSection, navSections } from '@/composables/useActiveSection'
+import { navSections, useActiveSection } from '@/composables/useActiveSection'
 import { useSmoothScroll } from '@/composables/useSmoothScroll'
 import MobileMenu from './MobileMenu.vue'
 
@@ -41,7 +41,7 @@ function toggleLocale() {
 <template>
   <nav
     class="navbar"
-    :class="{ 'scrolled': isScrolled }"
+    :class="{ scrolled: isScrolled }"
     role="navigation"
     aria-label="Main navigation"
   >
