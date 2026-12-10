@@ -16,8 +16,8 @@
 | #3 建立 lint 與測試的 CI 品質門檻 | `feature/ci-quality-gate` | 已合併（PR #10，`5eae724`），issue 已關閉；含新門檻的部署已成功 |
 | #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | `refactor/remove-pwa` | 已合併（PR #11，`385e4e9`），issue 已關閉；部署成功，gh-pages 已無 manifest 與 Workbox 檔案 |
 | #5 移除聯絡表單與裝飾性特效 | `refactor/remove-decorative-effects` | 已合併（PR #12，`7392d22`），issue 已關閉；部署成功 |
-| #6 依新版設計規範重建頁面版面 | `feature/redesign-layout` | 已實作並驗證，未推送 |
-| #7 補齊 SEO 與語系 metadata | 未建立 | 待辦 |
+| #6 依新版設計規範重建頁面版面 | `feature/redesign-layout` | 已合併（PR #13，`4b97511`），issue 已關閉；部署成功 |
+| #7 補齊 SEO 與語系 metadata | `feature/seo-metadata` | 已實作並驗證，未推送 |
 
 各分支在前一個合併後，再從最新的 `main` 建立。
 
@@ -97,11 +97,24 @@ dist 中所有 `var(--*)` 都有定義，src 與 dist 沒有 Formspree 或已刪
 dist 中所有 `var(--*)` 都有定義、沒有舊配色。以 preview 檢查 375（中文、選單展開）、768（中英文）、1280、1440 px：無水平溢出、768px 英文導覽放得下、目前區塊標示正確。
 本機原本沒有 Playwright 瀏覽器，已以 `npx playwright install chromium` 安裝（使用者快取，不影響專案檔案）。
 
+## #7 已完成內容
+
+- `index.html`：`lang="en"`（預設語系）、canonical、Open Graph（`profile`）、Twitter card、`theme-color` 改為 canvas 色；favicon 改為 `public/favicon.svg`。
+- JSON-LD `Person` 只放已確認的事實：姓名、中文名與 ShowXD、職稱 Software Engineer、網址、逢甲大學、GitHub 與 LinkedIn。
+- 社群預覽圖 `public/og-image.png`（1200×630）：以站上自架字型與 design token 渲染後截圖，內容只有姓名、職稱與網址。
+- 新增 `public/sitemap.xml`（單一 URL；語系由前端切換，沒有獨立網址，所以不加 hreflang）；`robots.txt` 原本已指向 sitemap，不需修改。
+- `App.vue` 以 `watchEffect` 依語系同步 `<html lang>`、`document.title`、meta description；`localStorage` 中不支援的語系值改回 `en`。
+- `@unhead/vue` 未被使用，依決定以 `npm uninstall` 移除（lockfile 只刪除該套件及其相依，沒有其他版本變動）。
+- e2e 新增 title／description 同步與不支援語系的 fallback 測試。
+
+驗證結果：lint、typecheck、vitest 9/9、build、`playwright test` 12/12 均通過；dist 的 `index.html` 含正確 lang、canonical、og:image，JSON-LD 可解析；preview 上 `og-image.png`、`sitemap.xml`、`favicon.svg` 均回應 200 且 content type 正確。
+Lighthouse（preview、navigation 模式）：手機與桌面皆為 Accessibility 100、Best Practices 100、SEO 100。唯一未通過的是 Agentic Browsing 類別的 `llms.txt`，不在本 issue 範圍。
+
 ## 已知問題（之後的 issue 處理）
 
-- `index.html` 引用 `/favicon.ico`，但 `public/` 沒有這個檔案（404）。於 #7 處理。
 - 測試檔被 `tsconfig.app.json` 排除，不在 typecheck 範圍內；目前由 vitest 執行時發現錯誤。
-- `index.html` 的 `<html lang>` 仍寫死為 `zh-TW`；執行時已由 `i18n.ts` 校正，但 JS 載入前與爬蟲看到的值仍不正確（#7）。
+- 爬蟲看到的 meta 與 OG 只有英文版；中文版只在前端切換，沒有獨立網址。
+- 社群預覽圖是靜態檔，姓名或職稱改變時需要重新產生。
 - e2e 測試尚未加入 CI（需要在 workflow 安裝瀏覽器，屬 CI 變更，待決定）。
 - 專案標題只有英文（`src/data/projects.ts`），中文版也顯示英文標題。
 - `public/images/avatar.jpg` 已不再被引用但仍會被部署，是否刪除待確認（見下方 #13）。
@@ -129,5 +142,5 @@ dist 中所有 `var(--*)` 都有定義、沒有舊配色。以 preview 檢查 37
 
 ## 下一步
 
-1. 確認後推送 `feature/redesign-layout`，開 PR 合併 #6，並確認部署成功。
-2. 從最新的 `main` 建立 #7 分支：SEO 與語系 metadata（`index.html` 的 lang、canonical、OG、sitemap、JSON-LD、favicon）。
+1. 確認後推送 `feature/seo-metadata`，開 PR 合併 #7，並確認部署成功；部署後可用社群平台的分享預覽工具確認 OG 圖片。
+2. 7 個 issue 完成後：依「待確認資訊」清單補齊內容；評估是否把 e2e 加入 CI、專案標題是否需要中文版。

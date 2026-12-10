@@ -1,4 +1,8 @@
 export default {
+  meta: {
+    title: '薛佾展（ShowXD）— 軟體工程師',
+    description: '薛佾展（ShowXD）— 以 Python 為主要語言的軟體工程師，專注於後端與系統工程。',
+  },
   profile: {
     name: '薛佾展',
     location: '台灣',
