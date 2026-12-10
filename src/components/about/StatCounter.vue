@@ -80,7 +80,7 @@ onMounted(() => {
 }
 
 .stat-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 2rem;
   font-weight: 700;
   line-height: 1;

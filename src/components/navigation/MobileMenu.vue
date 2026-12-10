@@ -92,7 +92,7 @@ const emit = defineEmits<{
   font-size: 1.1rem;
   font-weight: 500;
   color: var(--color-text-secondary);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -112,7 +112,7 @@ const emit = defineEmits<{
 }
 
 .link-index {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-accent-cyan);
 }

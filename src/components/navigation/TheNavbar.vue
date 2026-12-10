@@ -151,7 +151,7 @@ function toggleLocale() {
   font-weight: 500;
   color: var(--color-text-secondary);
   transition: color 0.2s ease, background 0.2s ease;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .nav-link:hover,
@@ -179,7 +179,7 @@ function toggleLocale() {
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
   letter-spacing: 0.05em;
 }

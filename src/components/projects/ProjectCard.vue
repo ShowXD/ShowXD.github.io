@@ -98,7 +98,7 @@ defineProps<{ project: Project }>()
 }
 
 .card-category {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-text-secondary);
   text-transform: uppercase;
@@ -106,7 +106,7 @@ defineProps<{ project: Project }>()
 }
 
 .card-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.1rem;
   font-weight: 600;
   color: var(--color-text-primary);

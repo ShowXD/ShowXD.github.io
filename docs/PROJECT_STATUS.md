@@ -11,8 +11,8 @@
 
 | Issue | 分支 | 狀態 |
 |---|---|---|
-| #1 移除虛構內容並導入真實個人資料 | `fix/remove-fabricated-content` | 已實作並驗證，未推送 |
-| #2 建立 ShowXD 專屬設計規範與設計 token | 未建立 | 待辦 |
+| #1 移除虛構內容並導入真實個人資料 | `fix/remove-fabricated-content` | 已合併（PR #8，`453eee3`），issue 已關閉 |
+| #2 建立 ShowXD 專屬設計規範與設計 token | `feature/design-system` | 已實作並驗證，未推送 |
 | #3 建立 lint 與測試的 CI 品質門檻 | 未建立 | 待辦 |
 | #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | 未建立 | 待辦 |
 | #5 移除聯絡表單與裝飾性特效 | 未建立 | 待辦 |
@@ -32,6 +32,19 @@
 驗證結果：`npx vue-tsc --noEmit -p tsconfig.app.json` 通過；`npx vitest run` 11/11 通過；`npm run build` 通過；
 以 preview 在 1280px 與手機寬度檢查中英文內容，沒有殘留範本內容、沒有水平溢出。
 
+## #2 已完成內容
+
+- 原 Linear 擷取版 DESIGN.md 移至 `docs/design/linear-reference.md`；新版 `DESIGN.md` 為 ShowXD 規範（Graphite & Steel Blue，對比度已計算並記錄於文件）。
+- `uno.config.ts` 為唯一 token 來源，同時輸出 UnoCSS 色彩與 `:root` CSS 變數；刪除 `src/styles/variables.css`。
+- 舊配色與舊 shortcuts 標為 legacy 暫留，讓現有畫面維持原樣；#6 遷移元件後刪除。
+- 圓角 token 只輸出為 CSS 變數，暫不放進 `theme.borderRadius`，避免改變現有 `rounded-*` 的外觀。
+- 字型改為 self-host：`public/fonts` 內含 Inter（variable 400–600，latin、latin-ext）與 JetBrains Mono 400（latin）及 OFL 授權檔；移除 Google Fonts 與 preconnect。中文使用系統字型。
+- 元件中寫死的字型名稱改為 `var(--font-sans)`／`var(--font-mono)`；Space Grotesk 不再使用。
+
+驗證結果：`vue-tsc -p tsconfig.app.json` 與 `-p tsconfig.node.json` 通過；vitest 11/11 通過；build 通過；
+dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 preview 確認字型從本機載入、沒有外部請求，舊畫面維持不變。
+未執行 `npx @google/design.md lint`：需要下載並執行外部套件，未經同意不執行。
+
 ## 已知問題（之後的 issue 處理）
 
 - **`npm run typecheck` 實際上沒有檢查任何檔案**：根目錄 `tsconfig.json` 為 `files: []` 加 references，`vue-tsc --noEmit` 不加 `-b` 只會檢查空的根專案。CI 的 typecheck 步驟因此沒有作用。改在 #3 修正。
@@ -40,6 +53,7 @@
 - `StatCounter.vue` 已不再被引用，留待 #5 一併移除。
 - `public/images/avatar.jpg` 已不再被引用但仍會被部署，是否刪除待確認（見下方 #13）。
 - README 仍提到 Formspree 聯絡表單（#5）。
+- `@unocss/preset-web-fonts` 在 #2 後已不再使用，移除依賴時一併處理（#4）。
 
 ## 待確認資訊
 
@@ -63,5 +77,5 @@
 
 ## 下一步
 
-1. 確認後推送 `fix/remove-fabricated-content`，開 PR 合併 #1，讓線上撤下虛構內容。
-2. 建立 #2 的分支，撰寫新版 DESIGN.md（Graphite & Steel Blue），並將原檔移至 `docs/design/linear-reference.md`。
+1. 確認後推送 `feature/design-system`，開 PR 合併 #2。
+2. 從最新的 `main` 建立 #3 分支：修正 `typecheck` 指令、新增 ESLint 設定、CI 加跑 lint 與測試。
