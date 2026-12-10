@@ -1,38 +1,17 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { navSections } from '@/composables/useActiveSection'
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
-
-describe('useSmoothScroll', () => {
-  beforeEach(() => {
-    // Mock scrollTo
-    Object.defineProperty(window, 'scrollTo', {
-      value: vi.fn(),
-      writable: true,
-    })
-    Object.defineProperty(window, 'scrollY', {
-      value: 0,
-      writable: true,
-    })
-  })
-
-  it('scrollToSection does nothing when element is not found', () => {
-    const { scrollToSection } = useSmoothScroll()
-    // No element in DOM, should not throw
-    expect(() => scrollToSection('nonexistent')).not.toThrow()
-  })
-})
+import en from '@/locales/en'
+import zhTW from '@/locales/zh-TW'
 
 describe('navSections', () => {
-  it('contains expected sections', () => {
-    expect(navSections).toContain('home')
-    expect(navSections).toContain('about')
-    expect(navSections).toContain('skills')
-    expect(navSections).toContain('projects')
-    expect(navSections).toContain('experience')
-    expect(navSections).toContain('contact')
+  it('lists the page sections in document order', () => {
+    expect(navSections).toEqual(['principles', 'work', 'experience', 'toolbox', 'beyond-code', 'contact'])
   })
 
-  it('has 6 sections', () => {
-    expect(navSections).toHaveLength(6)
+  it('has a navigation label for every section in both locales', () => {
+    for (const messages of [en, zhTW]) {
+      for (const id of navSections)
+        expect(messages.nav[id]).toBeTruthy()
+    }
   })
 })

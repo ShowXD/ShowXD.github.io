@@ -15,8 +15,8 @@
 | #2 建立 ShowXD 專屬設計規範與設計 token | `feature/design-system` | 已合併（PR #9，`5e112cb`），issue 已關閉 |
 | #3 建立 lint 與測試的 CI 品質門檻 | `feature/ci-quality-gate` | 已合併（PR #10，`5eae724`），issue 已關閉；含新門檻的部署已成功 |
 | #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | `refactor/remove-pwa` | 已合併（PR #11，`385e4e9`），issue 已關閉；部署成功，gh-pages 已無 manifest 與 Workbox 檔案 |
-| #5 移除聯絡表單與裝飾性特效 | `refactor/remove-decorative-effects` | 已實作並驗證，未推送 |
-| #6 依新版設計規範重建頁面版面 | 未建立 | 待辦 |
+| #5 移除聯絡表單與裝飾性特效 | `refactor/remove-decorative-effects` | 已合併（PR #12，`7392d22`），issue 已關閉；部署成功 |
+| #6 依新版設計規範重建頁面版面 | `feature/redesign-layout` | 已實作並驗證，未推送 |
 | #7 補齊 SEO 與語系 metadata | 未建立 | 待辦 |
 
 各分支在前一個合併後，再從最新的 `main` 建立。
@@ -79,13 +79,31 @@ dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 previe
 驗證結果：`CI=true npm run lint`、`npm run typecheck`、vitest 10/10（少 1 個是刪除的 `scrollToTop` 測試）、build 均通過；
 dist 中所有 `var(--*)` 都有定義，src 與 dist 沒有 Formspree 或已刪除元件的引用。
 
+## #6 已完成內容
+
+- 區塊依序為 Hero（`#top`）、Principles、Work、Experience、Toolbox、Beyond Code、Contact；About 併入 Hero 並刪除 `AboutSection.vue`。
+- 導覽改為 `<a href="#id">`，每個區塊都能 deep link；`useSmoothScroll` 與 `useScrollAnimation` 刪除（捲動交給瀏覽器與 `scroll-margin-top`；不再有進場動畫，內容不依賴動畫才顯示）。
+- `useActiveSection` 改用導覽列下方的偵測帶判斷目前區塊，避免區塊高於視窗時永遠不會觸發。
+- Navbar 重寫：56px sticky、active 項目用 accent 底線；768px 以下改為選單按鈕（`aria-expanded`、Esc 關閉並把焦點還給按鈕）；刪除 `MobileMenu.vue`。
+- 無障礙：skip link（第一個可聚焦元素）、全站 focus ring、觸控目標至少 44px、標題階層 h1 → h2 → h3、專案篩選改用 `fieldset` + `legend`、外部連結附「在新分頁開啟」的螢幕閱讀器文字。
+- `uno.config.ts`：刪除 legacy 配色與 shortcuts；`presetUno` 改為 `presetWind3`（同一實作的新名稱）；radius 對應到 `rounded-*`；新增 `type-*` 字級與 `container-page`、`section-block`、`card`、`tag`、`text-link`、`btn-*` shortcuts；`src/data` 納入 UnoCSS 掃描（社群圖示 class 定義在這裡，之前沒有被產生）。
+- reset 由 `normalize.css` 改為同套件的 `tailwind.css`：normalize 不設定 `border-style` 也不重設按鈕，導致 `border` utility 無效、按鈕有灰底。
+- CJK：`:lang(zh-TW)` 下標題字距 0、內文行高 1.75、mono 樣式改用 sans；`i18n.ts` 啟動時同步 `<html lang>`，讓這些規則在首次渲染就生效。中文 bio 改為單行字串，避免句號後出現多餘空白。
+- Toolbox 改為依類別分組一次全部顯示（不再需要篩選）；學習中主題以虛線 tag 的獨立區塊呈現。
+- 新增 `e2e/smoke.spec.ts`（skip link、導覽到六個區塊、語系切換與 `<html lang>`、中英文無水平溢出）；`vitest.config.ts` 限定 `src/**`，避免 Vitest 誤抓 Playwright 測試。
+- README 與 DESIGN.md「Implementation status」同步更新。
+
+驗證結果：`CI=true npm run lint`、`npm run typecheck`、vitest 9/9、`npm run build`、`playwright test` 10/10（Desktop Chrome、Pixel 5）均通過；
+dist 中所有 `var(--*)` 都有定義、沒有舊配色。以 preview 檢查 375（中文、選單展開）、768（中英文）、1280、1440 px：無水平溢出、768px 英文導覽放得下、目前區塊標示正確。
+本機原本沒有 Playwright 瀏覽器，已以 `npx playwright install chromium` 安裝（使用者快取，不影響專案檔案）。
+
 ## 已知問題（之後的 issue 處理）
 
 - `index.html` 引用 `/favicon.ico`，但 `public/` 沒有這個檔案（404）。於 #7 處理。
 - 測試檔被 `tsconfig.app.json` 排除，不在 typecheck 範圍內；目前由 vitest 執行時發現錯誤。
-- `<html lang>` 初始值寫死為 `zh-TW`，預設語系卻是 `en`（#7）。
-- `glass-card` shortcut（含 backdrop-blur）仍被 `TimelineItem`、`AboutSection`、`ContactSection` 使用，於 #6 遷移元件時移除。
-- `uno.config.ts` 使用的 `presetUno` 已被標為 deprecated（替代為 `presetWind3`），於 #6 評估替換。
+- `index.html` 的 `<html lang>` 仍寫死為 `zh-TW`；執行時已由 `i18n.ts` 校正，但 JS 載入前與爬蟲看到的值仍不正確（#7）。
+- e2e 測試尚未加入 CI（需要在 workflow 安裝瀏覽器，屬 CI 變更，待決定）。
+- 專案標題只有英文（`src/data/projects.ts`），中文版也顯示英文標題。
 - `public/images/avatar.jpg` 已不再被引用但仍會被部署，是否刪除待確認（見下方 #13）。
 
 ## 待確認資訊
@@ -106,9 +124,10 @@ dist 中所有 `var(--*)` 都有定義，src 與 dist 沒有 Formspree 或已刪
 12. 即時影像串流專案：公開程度，以及可列出的技術名詞（目前不列任何技術標籤）。
 13. `public/images/avatar.jpg` 是否為本人照片、可否公開；不使用的話是否刪除。
 14. 顯示的地點（目前為「台灣」；出生地不建議公開）。
-15. 興趣區塊要具體列出作品或地點，或只寫一句概括。
+15. 興趣區塊要具體列出作品或地點，或只寫一句概括（目前只列四個類別）。
+16. Principles 四條原則的說明句是依原則名稱撰寫的，請確認用詞是否符合本人想法。
 
 ## 下一步
 
-1. 確認後推送 `refactor/remove-decorative-effects`，開 PR 合併 #5，並確認部署成功。
-2. 從最新的 `main` 建立 #6 分支：依 DESIGN.md 重建頁面版面，並移除 legacy 配色與 shortcuts。
+1. 確認後推送 `feature/redesign-layout`，開 PR 合併 #6，並確認部署成功。
+2. 從最新的 `main` 建立 #7 分支：SEO 與語系 metadata（`index.html` 的 lang、canonical、OG、sitemap、JSON-LD、favicon）。

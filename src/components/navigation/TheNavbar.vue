@@ -1,217 +1,154 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { navSections, useActiveSection } from '@/composables/useActiveSection'
-import { useSmoothScroll } from '@/composables/useSmoothScroll'
-import MobileMenu from './MobileMenu.vue'
 
 const { t, locale } = useI18n()
 const { activeSection } = useActiveSection()
-const { scrollToSection } = useSmoothScroll()
 
-const isScrolled = ref(false)
 const isMenuOpen = ref(false)
-
-const navLinks = computed(() =>
-  navSections.map(id => ({
-    id,
-    label: t(`nav.${id}`),
-  })),
-)
-
-function onScroll() {
-  isScrolled.value = window.scrollY > 30
-}
-
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
-
-function navigate(sectionId: string) {
-  scrollToSection(sectionId)
-  isMenuOpen.value = false
-}
+const menuButton = ref<HTMLButtonElement | null>(null)
 
 function toggleLocale() {
   locale.value = locale.value === 'en' ? 'zh-TW' : 'en'
   localStorage.setItem('locale', locale.value)
   document.documentElement.lang = locale.value
 }
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && isMenuOpen.value) {
+    isMenuOpen.value = false
+    menuButton.value?.focus()
+  }
+}
+
+onMounted(() => document.addEventListener('keydown', onKeydown))
+onUnmounted(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <template>
-  <nav
-    class="navbar"
-    :class="{ scrolled: isScrolled }"
-    role="navigation"
-    aria-label="Main navigation"
-  >
-    <div class="nav-inner container-section flex items-center justify-between h-18">
-      <a
-        href="/"
-        class="nav-logo"
-        aria-label="Home"
-        @click.prevent="navigate('home')"
-      >
-        <span class="gradient-primary font-display font-700 text-xl">ShowXD</span>
-        <span class="logo-dot" />
-      </a>
+  <header class="navbar sticky top-0 h-14 border-b border-line-subtle bg-canvas/85">
+    <div class="container-page h-full flex items-center justify-between gap-4">
+      <a href="#top" class="min-h-11 inline-flex items-center type-label text-ink">ShowXD</a>
 
-      <ul class="nav-links hidden md:flex items-center gap-1">
-        <li v-for="link in navLinks" :key="link.id">
-          <button
-            class="nav-link"
-            :class="{ active: activeSection === link.id }"
-            :aria-current="activeSection === link.id ? 'page' : undefined"
-            @click="navigate(link.id)"
-          >
-            {{ link.label }}
-          </button>
-        </li>
-      </ul>
+      <nav :aria-label="t('nav.label')" class="hidden md:block">
+        <ul class="flex items-center">
+          <li v-for="id in navSections" :key="id">
+            <a
+              :href="`#${id}`"
+              class="nav-link type-body-sm"
+              :aria-current="activeSection === id ? 'true' : undefined"
+            >
+              {{ t(`nav.${id}`) }}
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-      <div class="nav-actions">
-        <button
-          class="lang-toggle"
-          :aria-label="`Switch to ${locale === 'en' ? '繁體中文' : 'English'}`"
-          @click="toggleLocale"
-        >
-          {{ locale === 'en' ? '中' : 'EN' }}
+      <div class="flex items-center gap-1">
+        <button type="button" class="icon-button inline-flex items-center justify-center type-label" @click="toggleLocale">
+          <span :lang="locale === 'en' ? 'zh-TW' : 'en'">{{ t('nav.language_toggle') }}</span>
+          <span class="sr-only">{{ t('nav.switch_language') }}</span>
         </button>
-
         <button
-          class="menu-toggle md:hidden"
+          ref="menuButton"
+          type="button"
+          class="icon-button inline-flex items-center justify-center md:hidden"
+          aria-controls="mobile-nav"
           :aria-expanded="isMenuOpen"
-          aria-label="Toggle menu"
+          :aria-label="t('nav.menu')"
           @click="isMenuOpen = !isMenuOpen"
         >
-          <span class="i-mdi-menu text-2xl" :class="{ 'i-mdi-close': isMenuOpen }" />
+          <span :class="isMenuOpen ? 'i-mdi-close' : 'i-mdi-menu'" class="text-xl" aria-hidden="true" />
         </button>
       </div>
     </div>
 
-    <div class="scroll-progress" :style="{ '--scroll': '0%' }" />
-  </nav>
-
-  <MobileMenu
-    :is-open="isMenuOpen"
-    :links="navLinks"
-    :active-section="activeSection"
-    @navigate="navigate"
-    @close="isMenuOpen = false"
-  />
+    <nav
+      v-show="isMenuOpen"
+      id="mobile-nav"
+      :aria-label="t('nav.label')"
+      class="md:hidden absolute inset-x-0 top-14 border-b border-line-subtle bg-surface-1"
+    >
+      <ul class="container-page py-2">
+        <li v-for="id in navSections" :key="id">
+          <a
+            :href="`#${id}`"
+            class="mobile-link type-body"
+            :aria-current="activeSection === id ? 'true' : undefined"
+            @click="isMenuOpen = false"
+          >
+            {{ t(`nav.${id}`) }}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
 </template>
 
 <style scoped>
-.nav-links {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
   z-index: var(--z-navbar);
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-  border-bottom: 1px solid transparent;
-}
-
-.navbar.scrolled {
-  background: rgba(10, 10, 26, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-}
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  cursor: pointer;
-}
-
-.logo-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent-cyan);
-  animation: pulse 2s infinite;
 }
 
 .nav-link {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  transition: color 0.2s ease, background 0.2s ease;
-  font-family: var(--font-sans);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--color-ink-secondary);
+  transition: color var(--duration-fast) var(--ease-standard);
 }
 
 .nav-link:hover,
-.nav-link.active {
-  color: var(--color-text-primary);
-  background: rgba(108, 99, 255, 0.1);
+.nav-link[aria-current='true'] {
+  color: var(--color-ink);
 }
 
-.nav-link.active {
-  color: var(--color-primary);
+/* The active item gets an accent rule aligned with the navigation's bottom border. */
+.nav-link[aria-current='true']::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -6px;
+  height: 2px;
+  background: var(--color-accent);
 }
 
-.nav-actions {
+/* Display comes from utility classes so `md:hidden` can still hide the menu button. */
+.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: var(--radius-md);
+  color: var(--color-ink-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
+}
+
+.icon-button:hover {
+  color: var(--color-ink);
+  background: var(--color-surface-2);
+}
+
+.mobile-link {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  min-height: 48px;
+  padding-left: 12px;
+  border-left: 2px solid transparent;
+  color: var(--color-ink-secondary);
 }
 
-.lang-toggle {
-  background: rgba(108, 99, 255, 0.1);
-  border: 1px solid rgba(108, 99, 255, 0.3);
-  color: var(--color-text-secondary);
-  padding: 0.3rem 0.7rem;
-  border-radius: 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  letter-spacing: 0.05em;
+.mobile-link:hover,
+.mobile-link[aria-current='true'] {
+  color: var(--color-ink);
 }
 
-.lang-toggle:hover {
-  color: var(--color-primary);
-  background: rgba(108, 99, 255, 0.2);
-  border-color: rgba(108, 99, 255, 0.6);
-}
-
-.menu-toggle {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--color-text-primary);
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  transition: background 0.2s ease;
-}
-
-.menu-toggle:hover {
-  background: rgba(108, 99, 255, 0.1);
-}
-
-.scroll-progress {
-  height: 2px;
-  background: var(--gradient-primary);
-  transform-origin: left;
-}
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+.mobile-link[aria-current='true'] {
+  border-left-color: var(--color-accent);
 }
 </style>

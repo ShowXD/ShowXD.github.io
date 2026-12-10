@@ -33,7 +33,6 @@ export const skills: Skill[] = [
 ]
 
 export const skillCategories = [
-  { key: 'all' },
   { key: 'languages' },
   { key: 'backend' },
   { key: 'infrastructure' },

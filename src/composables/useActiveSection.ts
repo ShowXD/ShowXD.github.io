@@ -1,25 +1,27 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 
-export const navSections = ['home', 'about', 'skills', 'projects', 'experience', 'contact']
+export const navSections = ['principles', 'work', 'experience', 'toolbox', 'beyond-code', 'contact'] as const
+
+export type NavSection = typeof navSections[number]
 
 export function useActiveSection() {
-  const activeSection = ref('home')
+  const activeSection = ref<NavSection | ''>('')
 
   let observer: IntersectionObserver | null = null
 
   onMounted(() => {
+    // A section is active while it crosses a band just below the 56px navigation.
+    // A visibility-ratio threshold would never fire for sections taller than the viewport.
     observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            activeSection.value = entry.target.id || 'home'
-          }
+          if (entry.isIntersecting)
+            activeSection.value = entry.target.id as NavSection
+          else if (activeSection.value === entry.target.id)
+            activeSection.value = ''
         })
       },
-      {
-        threshold: 0.4,
-        rootMargin: '-72px 0px 0px 0px',
-      },
+      { rootMargin: '-56px 0px -60% 0px' },
     )
 
     navSections.forEach((id) => {

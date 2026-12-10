@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import { i18n } from './plugins/i18n'
 import { routes } from './router/routes'
-import '@unocss/reset/normalize.css'
+import '@unocss/reset/tailwind.css'
 import './styles/main.css'
 import 'virtual:uno.css'
 
@@ -14,7 +14,7 @@ const router = createRouter({
     if (savedPosition)
       return savedPosition
     if (to.hash)
-      return { el: to.hash, behavior: 'smooth', top: 72 }
+      return { el: to.hash, top: 56 }
     return { top: 0 }
   },
 })

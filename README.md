@@ -15,7 +15,8 @@ Personal portfolio website for Xue Yi-Zhan (阿薛) — Backend Engineer.
 
 ## Features
 
-- Scroll-triggered section reveal
+- Single page with anchor navigation, so every section can be deep-linked
+- Keyboard accessible: skip link, visible focus, and `prefers-reduced-motion` support
 - **Language switching** — English / 繁體中文 (persisted in localStorage)
 - Fully responsive
 
