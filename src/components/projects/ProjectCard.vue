@@ -8,50 +8,26 @@ defineProps<{ project: Project }>()
 
 <template>
   <article class="project-card">
-    <div class="card-image-wrapper">
+    <div v-if="project.image" class="card-image-wrapper">
       <img
         :src="project.image"
         :alt="project.title"
         class="card-image"
         loading="lazy"
       />
-      <div class="card-overlay">
-        <div class="card-actions">
-          <a
-            v-if="project.github"
-            :href="project.github"
-            :aria-label="t('projects.view_source')"
-            class="action-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="i-simple-icons-github text-lg" />
-          </a>
-          <a
-            v-if="project.demo && project.demo !== '#'"
-            :href="project.demo"
-            :aria-label="t('projects.view_demo')"
-            class="action-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="i-mdi-open-in-new text-lg" />
-          </a>
-        </div>
-      </div>
-      <div v-if="project.featured" class="featured-badge">
-        <span class="i-mdi-star text-xs mr-1" />{{ t('projects.featured') }}
-      </div>
     </div>
 
     <div class="card-content">
+      <p class="card-category">
+        {{ t(`projects.categories.${project.category}`) }}
+      </p>
       <h3 class="card-title">
         {{ project.title }}
       </h3>
       <p class="card-desc">
         {{ t(`projects.items.${project.id}.description`) }}
       </p>
-      <div class="card-tags">
+      <div v-if="project.tags.length" class="card-tags">
         <span
           v-for="tag in project.tags"
           :key="tag"
@@ -59,6 +35,28 @@ defineProps<{ project: Project }>()
         >
           {{ tag }}
         </span>
+      </div>
+      <div v-if="project.github || project.demo" class="card-actions">
+        <a
+          v-if="project.github"
+          :href="project.github"
+          :aria-label="t('projects.view_source')"
+          class="action-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="i-simple-icons-github text-lg" />
+        </a>
+        <a
+          v-if="project.demo"
+          :href="project.demo"
+          :aria-label="t('projects.view_demo')"
+          class="action-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="i-mdi-open-in-new text-lg" />
+        </a>
       </div>
     </div>
   </article>
@@ -82,7 +80,6 @@ defineProps<{ project: Project }>()
 }
 
 .card-image-wrapper {
-  position: relative;
   height: 200px;
   overflow: hidden;
 }
@@ -91,63 +88,6 @@ defineProps<{ project: Project }>()
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.project-card:hover .card-image {
-  transform: scale(1.08);
-}
-
-.card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(108, 99, 255, 0.6), rgba(0, 0, 0, 0.7));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.project-card:hover .card-overlay {
-  opacity: 1;
-}
-
-.card-actions {
-  display: flex;
-  gap: 1rem;
-}
-
-.action-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.action-btn:hover {
-  background: var(--color-primary);
-  transform: scale(1.1);
-}
-
-.featured-badge {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  background: var(--gradient-primary);
-  color: white;
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
-  border-radius: 1rem;
-  display: flex;
-  align-items: center;
 }
 
 .card-content {
@@ -155,6 +95,14 @@ defineProps<{ project: Project }>()
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+.card-category {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
 .card-title {
@@ -174,5 +122,27 @@ defineProps<{ project: Project }>()
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.action-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.action-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-light);
 }
 </style>

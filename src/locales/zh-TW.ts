@@ -2,22 +2,22 @@ export default {
   lang: '中',
   profile: {
     name: '薛佾展',
+    location: '台灣',
   },
   nav: {
     home: '首頁',
     about: '關於我',
-    skills: '我的技能',
-    projects: '專案歷程',
-    experience: '工作經歷',
+    skills: '技能',
+    projects: '專案',
+    experience: '經歷',
     contact: '聯絡方式',
   },
   hero: {
     greeting: 'Hello，我是',
-    taglines: ['後端工程師', 'Python 開發工程師', '資料驅動後端工程師', '具備人工智慧與機器學習經驗的後端工程師'],
-    bio: `我是一位資料驅動的後端工程師，具備 Python、人工智慧與資料分析的紮實基礎。
-  專注於打造具備可擴展性的 RESTful API、設計穩健且易於維護的資料模型，
-  並將機器學習流程整合至實際運行的系統中。
-  我重視系統架構的清晰性，致力於將原始資料轉化為具價值且可應用的資訊。`,
+    taglines: ['軟體工程師', 'Python 工程師', '後端與系統工程'],
+    bio: `我是一名以 Python 為主要語言的軟體工程師，專注於後端與系統工程。
+  工作內容涵蓋後端開發、即時影像串流、網路通訊與設備整合、伺服器部署與維運，以及自動化測試與 CI/CD。
+  我畢業於逢甲大學資訊工程碩士班，長期發展方向為 AI Infrastructure 與 Distributed Systems。`,
     cta_work: '查看作品',
     cta_contact: '聯絡方式',
   },
@@ -25,96 +25,93 @@ export default {
     title: '關於我',
     subtitle: '簡單介紹一下我是誰，以及我做些什麼。',
     who_am_i: '我是誰？',
-    available: '開放合作機會',
-    stats: {
-      years_exp: '年工作經驗',
-      projects: '完成專案',
-      technologies: '使用技術',
-      repos: 'GitHub 專案',
-    },
   },
   skills: {
-    title: '我的技能',
-    subtitle: '我日常工作中使用的技術與工具。',
+    title: '技能',
+    subtitle: '實際在工作或研究中使用過的技術與工具。',
+    exploring_title: '目前學習中',
+    exploring_note: '正在學習的主題，尚未列為實務經驗。',
     categories: {
       all: '全部',
-      backend: '後端',
-      database: '資料庫',
-      ai: 'AI / ML',
-      devops: 'DevOps',
-      frontend: '前端',
+      languages: '程式語言',
+      backend: '後端與資料庫',
+      infrastructure: '基礎架構與系統',
+      networking: '網路與串流',
+      testing: '測試與 DevSecOps',
+      ai: 'AI 與機器學習',
     },
   },
   projects: {
-    title: '專案歷程',
-    subtitle: '我建立過的一些作品 — 從個人專案到正式產品。',
-    featured: '精選',
+    title: '專案',
+    subtitle: '來自工作、研究所研究與大學時期的作品。',
     view_source: '查看原始碼',
     view_demo: '查看線上展示',
     categories: {
       all: '所有專案',
-      fullstack: '全端',
-      frontend: '前端',
-      backend: '後端',
+      work: '工作',
+      research: '研究',
+      academic: '學業',
+      personal: '個人',
     },
     items: {
-      'project-1': {
-        description: '一個即時開發者儀表板，將 GitHub 活動、CI/CD 狀態和部署指標整合在一個精美的介面中。',
+      'video-streaming': {
+        description: '現職中負責的即時影像串流、網路通訊與設備整合。為保護機密資訊，不公開實作細節。',
       },
-      'project-2': {
-        description: '一個瀏覽器內的像素藝術編輯器，支援圖層、動畫時間軸，並可一鍵匯出 GIF/PNG 格式。',
+      'ai-programming-education': {
+        description: '碩士研究：AI 輔助程式設計教育平台，整合自行微調的 LLM 與 Prompt Engineering，並提供線上程式撰寫及執行環境。',
       },
-      'project-3': {
-        description: '一個極簡筆記應用，支援 Markdown、標籤分類，以及透過 IndexedDB 的本地優先同步。',
+      'neural-network-comparison': {
+        description: '與金融領域教授合作的神經網路模型比較，負責資料清洗、特徵處理、向量化及模型預測。',
       },
-      'project-4': {
-        description: '一個輕量 REST API 模擬伺服器，具備請求錄製、回應模板及 JSON 匯出團隊共享功能。',
+      'vision-transport': {
+        description: '大學專題：使用 Jetson Nano 開發的視覺避障運送系統。',
       },
-      'project-5': {
-        description: '基於 D3.js 的可重用 Vue 3 圖表元件集合，支援 12+ 種圖表類型，內建深色模式。',
+      'smart-security-door': {
+        description: '大學專題：使用 Arduino 與伺服馬達開發的智慧安全門。',
       },
-      'project-6': {
-        description: '使用 Python 和 Flask 建立的團隊任務管理 API，具備 JWT 認證、WebSocket 通知和角色權限控制。',
+      'personal-website': {
+        description: '本網站：以 Vue 3、TypeScript 與 UnoCSS 建置的中英雙語個人網站，透過 GitHub Actions 部署至 GitHub Pages。',
       },
     },
   },
   experience: {
-    title: '工作經歷',
-    subtitle: '我的職業歷程與學術背景。',
+    title: '經歷',
+    subtitle: '工作與學歷。',
     items: {
-      'exp-1': {
+      'current-role': {
+        role: 'Python 工程師',
+        period: '現職',
         description: [
-          '主導舊版 jQuery 應用遷移至 Vue 3，Bundle 體積縮小 40%，Lighthouse 分數從 62 提升至 94。',
-          '設計並實作即時儀表板功能，每日服務超過 1 萬名活躍用戶。',
-          '指導 3 名初級開發者，建立前端 Code Review 規範。',
+          'Python 軟體開發，以及後端系統開發與維護。',
+          '即時影像串流、網路通訊與設備整合。',
+          '伺服器部署與系統維運。',
+          '自動化測試、CI/CD，以及程式碼品質與安全檢測。',
         ],
       },
-      'exp-2': {
+      'masters': {
+        role: '資訊工程碩士',
+        organization: '逢甲大學',
         description: [
-          '從零建立並上線 4 個 SaaS 產品，同時負責前端（Vue）和後端（Flask/Node.js）開發。',
-          '使用 Docker 和 GitHub Actions 設計微服務架構，部署時間縮短 60%。',
-          '整合 Stripe 付款處理與 Google/GitHub OAuth 登入。',
+          '研究主題：AI 輔助程式設計教育平台，整合自行微調的 LLM 與 Prompt Engineering，並提供線上程式撰寫及執行環境。',
+          '負責維護教授的 Django 網站。',
+          '與金融領域教授合作進行神經網路模型比較，負責資料清洗、特徵處理、向量化及模型預測。',
         ],
       },
-      'exp-3': {
+      'undergraduate': {
+        role: '大學時期',
         description: [
-          '完成 8 個客戶專案，包括電商平台、落地頁和管理後台。',
-          '專注於效能最佳化，所有專案均達到 90+ Lighthouse 分數。',
-        ],
-      },
-      'edu-1': {
-        description: [
-          '以優等成績畢業。論文題目：「單頁應用效能最佳化技術研究」。',
-          '擔任網頁開發社社長，為 200+ 名學生舉辦 12 場工作坊。',
+          '學習 Python、JavaScript 與演算法設計；自主學習後端開發、資料庫設計及伺服器建置。',
+          '參與校內程式設計競賽及 CPE；參與人工智慧研究社。',
+          '牛奶產量預測競賽第三名。',
+          '使用 Jetson Nano 開發視覺避障運送系統，以及使用 Arduino 與伺服馬達開發智慧安全門。',
         ],
       },
     },
   },
   contact: {
     title: '聯絡方式',
-    subtitle: '對我有興趣嗎，歡迎隨時聯絡。',
-    info_text: '我目前對新機會持開放態度 — 無論是全職工作、自由接案，還是純粹聊聊技術。我的信箱隨時歡迎你的來信！',
-    email_label: '電子郵件',
+    subtitle: '歡迎隨時聯絡。',
+    info_text: '可以透過 GitHub 或 LinkedIn 找到我。',
     location_label: '所在地',
     find_me_on: '找到我',
     form: {
@@ -124,11 +121,11 @@ export default {
       message: '訊息內容',
       name_placeholder: '王小明',
       email_placeholder: 'example@gmail.com',
-      message_placeholder: '告訴我你的想法...',
+      message_placeholder: '你的訊息...',
       submit: '送出訊息',
       submitting: '傳送中...',
       success: '訊息已送出！我會盡快回覆你。',
-      error: '出現錯誤，請直接寄信給我。',
+      error: '出現錯誤，請改由 GitHub 或 LinkedIn 聯絡我。',
       err_name: '請輸入姓名。',
       err_email: '請輸入有效的電子郵件。',
       err_message: '訊息至少需要 10 個字元。',

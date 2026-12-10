@@ -1,68 +1,56 @@
 import { describe, it, expect } from 'vitest'
-import { profile } from '@/data/profile'
-import { skills } from '@/data/skills'
+import en from '@/locales/en'
+import zhTW from '@/locales/zh-TW'
+import { skills, exploringTopics } from '@/data/skills'
 import { projects } from '@/data/projects'
 import { experiences } from '@/data/experience'
 import { socialLinks } from '@/data/social'
 
-describe('Profile data', () => {
-  it('has required fields', () => {
-    expect(profile.name).toBeTruthy()
-    expect(profile.taglines.length).toBeGreaterThan(0)
-    expect(profile.bio).toBeTruthy()
-    expect(profile.email).toMatch(/@/)
-    expect(profile.stats.length).toBeGreaterThan(0)
+const locales = { en, 'zh-TW': zhTW }
+
+function keyPaths(node: unknown, prefix = ''): string[] {
+  if (node === null || typeof node !== 'object' || Array.isArray(node))
+    return [prefix]
+  return Object.entries(node).flatMap(([key, child]) => keyPaths(child, prefix ? `${prefix}.${key}` : key))
+}
+
+describe('Locales', () => {
+  it('have identical key structures', () => {
+    expect(keyPaths(zhTW).sort()).toEqual(keyPaths(en).sort())
   })
 })
 
-describe('Skills data', () => {
-  it('has valid skill levels', () => {
-    skills.forEach((skill) => {
-      expect(skill.level).toBeGreaterThanOrEqual(0)
-      expect(skill.level).toBeLessThanOrEqual(100)
-      expect(['frontend', 'backend', 'tools', 'other']).toContain(skill.category)
-    })
-  })
-
-  it('has at least 5 skills', () => {
-    expect(skills.length).toBeGreaterThanOrEqual(5)
-  })
-})
-
-describe('Projects data', () => {
-  it('has required fields on each project', () => {
+describe.each(Object.entries(locales))('Content in %s', (_, messages) => {
+  it('describes every project', () => {
     projects.forEach((project) => {
-      expect(project.id).toBeTruthy()
-      expect(project.title).toBeTruthy()
-      expect(project.description).toBeTruthy()
-      expect(project.tags.length).toBeGreaterThan(0)
-      expect(project.category).toBeTruthy()
+      const item = messages.projects.items[project.id as keyof typeof messages.projects.items]
+      expect(item?.description, project.id).toBeTruthy()
     })
   })
 
-  it('has at least 3 projects', () => {
-    expect(projects.length).toBeGreaterThanOrEqual(3)
-  })
-})
-
-describe('Experience data', () => {
-  it('has required fields on each experience', () => {
+  it('has a role and description for every experience', () => {
     experiences.forEach((exp) => {
-      expect(exp.id).toBeTruthy()
-      expect(exp.company).toBeTruthy()
-      expect(exp.role).toBeTruthy()
-      expect(exp.description.length).toBeGreaterThan(0)
-      expect(['work', 'education']).toContain(exp.type)
+      const item = messages.experience.items[exp.id as keyof typeof messages.experience.items]
+      expect(item?.role, exp.id).toBeTruthy()
+      expect(item?.description.length, exp.id).toBeGreaterThan(0)
     })
   })
 })
 
-describe('Social links', () => {
-  it('has valid social links', () => {
-    socialLinks.forEach((link) => {
-      expect(link.name).toBeTruthy()
-      expect(link.url).toBeTruthy()
-      expect(link.icon).toBeTruthy()
-    })
+describe('Skills', () => {
+  it('keeps topics being studied separate from practiced skills', () => {
+    const practiced = new Set(skills.map(skill => skill.name))
+    exploringTopics.forEach(topic => expect(practiced.has(topic), topic).toBe(false))
+  })
+})
+
+describe('Links', () => {
+  const urls = [
+    ...socialLinks.map(link => link.url),
+    ...projects.flatMap(project => [project.github, project.demo, project.image]).filter(Boolean),
+  ]
+
+  it('point to real https resources, never placeholders', () => {
+    urls.forEach(url => expect(url).toMatch(/^https:\/\/\S+$/))
   })
 })

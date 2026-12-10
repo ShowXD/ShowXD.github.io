@@ -3,7 +3,6 @@ import { useI18n } from 'vue-i18n'
 import SectionWrapper from '@/components/common/SectionWrapper.vue'
 import ContactForm from '@/components/contact/ContactForm.vue'
 import { socialLinks } from '@/data/social'
-import { profile } from '@/data/profile'
 
 const { t } = useI18n()
 </script>
@@ -21,22 +20,13 @@ const { t } = useI18n()
         </p>
 
         <div class="contact-details">
-          <a :href="`mailto:${profile.email}`" class="contact-detail-item">
-            <div class="detail-icon">
-              <span class="i-mdi-email-outline text-primary" />
-            </div>
-            <div>
-              <p class="detail-label">{{ t('contact.email_label') }}</p>
-              <p class="detail-value">{{ profile.email }}</p>
-            </div>
-          </a>
           <div class="contact-detail-item">
             <div class="detail-icon">
               <span class="i-mdi-map-marker-outline text-primary" />
             </div>
             <div>
               <p class="detail-label">{{ t('contact.location_label') }}</p>
-              <p class="detail-value">{{ profile.location }}</p>
+              <p class="detail-value">{{ t('profile.location') }}</p>
             </div>
           </div>
         </div>
