@@ -34,16 +34,28 @@ test('navigation links reach every section', async ({ page }) => {
   }
 })
 
-test('language toggle switches content and document language', async ({ page }) => {
+test('language toggle switches content, document language and metadata', async ({ page }) => {
+  const description = page.locator('meta[name="description"]')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page).toHaveTitle('Xue Yi-Zhan (ShowXD) — Software Engineer')
   await expect(page.locator('#principles-title')).toHaveText('Engineering principles')
 
   await page.getByRole('button', { name: /Switch language/ }).click()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW')
+  await expect(page).toHaveTitle('薛佾展（ShowXD）— 軟體工程師')
+  await expect(description).toHaveAttribute('content', /以 Python 為主要語言/)
   await expect(page.locator('#principles-title')).toHaveText('工程原則')
 
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW')
+  await expect(page).toHaveTitle('薛佾展（ShowXD）— 軟體工程師')
+})
+
+test('an unsupported stored locale falls back to English', async ({ page }) => {
+  await page.evaluate(() => localStorage.setItem('locale', 'xx'))
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  await expect(page.locator('#principles-title')).toHaveText('Engineering principles')
 })
 
 for (const locale of ['en', 'zh-TW']) {

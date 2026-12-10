@@ -12,7 +12,6 @@ const menuButton = ref<HTMLButtonElement | null>(null)
 function toggleLocale() {
   locale.value = locale.value === 'en' ? 'zh-TW' : 'en'
   localStorage.setItem('locale', locale.value)
-  document.documentElement.lang = locale.value
 }
 
 function onKeydown(event: KeyboardEvent) {

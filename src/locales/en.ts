@@ -1,4 +1,8 @@
 export default {
+  meta: {
+    title: 'Xue Yi-Zhan (ShowXD) — Software Engineer',
+    description: 'Xue Yi-Zhan (ShowXD) — Software engineer working in Python, focused on backend and systems engineering.',
+  },
   profile: {
     name: 'Xue Yi-Zhan',
     location: 'Taiwan',
