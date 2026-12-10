@@ -60,7 +60,7 @@ const filteredProjects = computed(() =>
   font-size: 0.875rem;
   font-weight: 500;
   cursor: pointer;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   transition: all 0.2s ease;
 }
 

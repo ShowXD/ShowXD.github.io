@@ -48,7 +48,7 @@ const { t } = useI18n()
 }
 
 .about-subtitle {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--color-text-primary);

@@ -145,7 +145,7 @@ const periodKey = computed(() => `${itemKey.value}.period`)
 }
 
 .role-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--color-text-primary);
@@ -158,7 +158,7 @@ const periodKey = computed(() => `${itemKey.value}.period`)
 }
 
 .period-badge {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-text-muted);
   background: rgba(255, 255, 255, 0.05);

@@ -145,7 +145,7 @@ async function onSubmit() {
 
 <style scoped>
 .form-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--color-text-primary);
@@ -171,7 +171,7 @@ async function onSubmit() {
   border-radius: 0.75rem;
   padding: 0.75rem 1rem;
   color: var(--color-text-primary);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   font-size: 0.925rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   width: 100%;
@@ -210,7 +210,7 @@ async function onSubmit() {
   color: white;
   font-size: 1rem;
   font-weight: 600;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-sans);
   cursor: pointer;
   display: flex;
   align-items: center;

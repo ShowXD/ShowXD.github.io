@@ -125,7 +125,7 @@ onMounted(() => {
 }
 
 .hero-greeting {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   font-size: 1rem;
   color: var(--color-accent-cyan);
   margin-bottom: 1rem;
@@ -134,7 +134,7 @@ onMounted(() => {
 }
 
 .hero-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-sans);
   font-size: clamp(3rem, 8vw, 5.5rem);
   font-weight: 700;
   color: var(--color-text-primary);
