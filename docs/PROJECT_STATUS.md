@@ -13,8 +13,8 @@
 |---|---|---|
 | #1 移除虛構內容並導入真實個人資料 | `fix/remove-fabricated-content` | 已合併（PR #8，`453eee3`），issue 已關閉 |
 | #2 建立 ShowXD 專屬設計規範與設計 token | `feature/design-system` | 已合併（PR #9，`5e112cb`），issue 已關閉 |
-| #3 建立 lint 與測試的 CI 品質門檻 | `feature/ci-quality-gate` | 已實作並驗證，未推送；CI 尚未在 GitHub 上實際執行 |
-| #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | 未建立 | 待辦 |
+| #3 建立 lint 與測試的 CI 品質門檻 | `feature/ci-quality-gate` | 已合併（PR #10，`5eae724`），issue 已關閉；含新門檻的部署已成功 |
+| #4 移除 PWA、清理舊 Service Worker 及未使用的依賴 | `refactor/remove-pwa` | 已實作並驗證，未推送 |
 | #5 移除聯絡表單與裝飾性特效 | 未建立 | 待辦 |
 | #6 依新版設計規範重建頁面版面 | 未建立 | 待辦 |
 | #7 補齊 SEO 與語系 metadata | 未建立 | 待辦 |
@@ -56,16 +56,27 @@ dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 previe
 驗證結果：`CI=true npm run lint`、`npm run typecheck`、vitest 11/11、build 均通過。
 注意：本機在編輯器環境執行 ESLint 時，antfu 會停用部分規則；要和 CI 一致，請加上 `CI=true`。
 
+## #4 已完成內容
+
+- 移除 `vite-plugin-pwa`、manifest 與 apple-touch-icon 連結，以及 `vite.config.ts` 中 three、gsap 的 manualChunks。
+- 新增自我解除的 `public/sw.js`：舊訪客的瀏覽器更新 SW 時取得此檔，刪除 `workbox-` 開頭的快取、解除註冊並重新載入頁面。只刪除 Workbox 快取，因為同一 origin 下的其他 GitHub Pages 專案共用快取空間。
+- **`public/sw.js` 至少保留到 2027-06，之後再刪除。**
+- 移除未使用的依賴（皆已確認沒有引用）：`vite-plugin-pwa`、`three`、`gsap`、`@vueuse/motion`、`@vueuse/core`、`@unocss/preset-web-fonts`、`prettier`（含 `format` script）、`@unocss/preset-attributify`、`@unocss/preset-icons`、`@unocss/preset-uno`、`@unocss/transformer-directives`、`@vue/tsconfig`。
+- lockfile 以 `npm uninstall` 重新產生：比對後沒有任何套件版本變動、沒有新增套件，只移除 330 個套件。
+
+驗證結果：lint、typecheck、vitest 11/11、build 均通過；dist 沒有 manifest 或 registerSW。
+遷移測試：以目前線上的 `gh-pages` build 在 localhost 註冊舊 SW（確認有 `workbox-precache` 快取），再於同 origin 改為提供新 build 並重新整理，
+結果 SW 已解除註冊、不再控制頁面、Workbox 快取被刪除、另外建立的非 Workbox 快取保留，頁面顯示新版本。
+
 ## 已知問題（之後的 issue 處理）
 
-- `prettier` 與 `format` script 仍存在，但沒有設定檔，預設風格（雙引號、分號）與 ESLint 的格式規則衝突，執行 `npm run format` 會改寫整個 `src/`。建議移除，由 ESLint 負責格式（需確認，屬依賴變更）。
+- `index.html` 引用 `/favicon.ico`，但 `public/` 沒有這個檔案（404）。於 #7 處理。
 - 測試檔被 `tsconfig.app.json` 排除，不在 typecheck 範圍內；目前由 vitest 執行時發現錯誤。
 - `<html lang>` 初始值寫死為 `zh-TW`，預設語系卻是 `en`（#7）。
 - 線上版本有註冊 `/sw.js`，移除 PWA 時必須提供自我解除的 `sw.js`（#4）。
 - `StatCounter.vue` 已不再被引用，留待 #5 一併移除。
 - `public/images/avatar.jpg` 已不再被引用但仍會被部署，是否刪除待確認（見下方 #13）。
 - README 仍提到 Formspree 聯絡表單（#5）。
-- `@unocss/preset-web-fonts` 在 #2 後已不再使用，移除依賴時一併處理（#4）。
 
 ## 待確認資訊
 
@@ -89,5 +100,5 @@ dist 中所有 `var(--*)` 都有定義、沒有 Google Fonts 引用；以 previe
 
 ## 下一步
 
-1. 確認後推送 `feature/ci-quality-gate`，開 PR 合併 #3，並確認 GitHub Actions 部署成功。
-2. 從最新的 `main` 建立 #4 分支：移除 PWA、提供自我解除的 `sw.js`、移除未使用依賴（含 `@unocss/preset-web-fonts`）。
+1. 確認後推送 `refactor/remove-pwa`，開 PR 合併 #4，並確認部署成功。
+2. 從最新的 `main` 建立 #5 分支：移除聯絡表單與裝飾性特效（ContactForm、Particle、Cursor、Typewriter、GlowCard、StatCounter、ScrollToTop），並更新 README 中的 Formspree 描述。

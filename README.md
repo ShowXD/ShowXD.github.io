@@ -11,7 +11,6 @@ Personal portfolio website for Xue Yi-Zhan (阿薛) — Backend Engineer.
 - **Framework:** Vue 3 + TypeScript
 - **Build Tool:** Vite 6
 - **CSS:** UnoCSS (utility-first)
-- **PWA:** vite-plugin-pwa
 - **Contact Form:** Formspree
 - **Deployment:** GitHub Pages (via GitHub Actions)
 
@@ -23,7 +22,6 @@ Personal portfolio website for Xue Yi-Zhan (阿薛) — Backend Engineer.
 - Custom cursor
 - **Language switching** — English / 繁體中文 (persisted in localStorage)
 - Contact form (Formspree)
-- PWA support (installable)
 - Fully responsive
 
 ## Local Development
